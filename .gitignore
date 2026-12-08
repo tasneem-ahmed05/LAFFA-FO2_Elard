@@ -1,0 +1,15 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Generated demonstration replays
+/replays/
+/replay.json
+/walkthrough.json
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
