@@ -1,0 +1,43 @@
+﻿id,phase,topic,acceptance,status
+P3-01,3,Preservation,"Every archived source/model/result/test file retains its Phase1 SHA-256; additions live in gui/, docs/, tests_gui/ and gui_runs/.",Planned — not implemented
+P3-02,3,Runtime,A clean isolated environment starts one local service from the documented command; no dependencies are added to the RL core.,Planned — not implemented
+P3-03,3,Model catalog,"Validate algorithm, state width/order, four finite Q-values, duplicate states, config signature and environment metadata; report missing versions explicitly.",Planned — not implemented
+P3-04,3,Paths,Starting outside the repository gives the same artifact catalog; arbitrary client paths and baseline overwrites are rejected.,Planned — not implemented
+P3-05,3,Reset,Identical config/environment seed/policy seed/model produces identical initial state and first decision in fresh sessions.,Planned — not implemented
+P3-06,3,Transitions,Fixture commands through the adapter exactly match direct SatelliteEnv state/reward/flags/telemetry; original RL methods are used.,Planned — not implemented
+P3-07,3,Decision recording,"Ensemble proxy recording gives the same selected action, Q-table and final member RNG states as unwrapped EnsembleAgent for the same sequence.",Planned — not implemented
+P3-08,3,Read isolation,Repeated GET/snapshot/decision-panel renders change neither RNG nor table size; unknown state is labeled rather than treated as learned confidence.,Planned — not implemented
+P3-09,3,Command ordering,Duplicate command UUID executes once; stale revision returns409; one in-flight mutation per session; delayed responses cannot overwrite a newer reset.,Planned — not implemented
+P3-10,3,Terminal contract,"No policy query or step on terminal masks; distinguish horizon reached, battery failure and metric success; invalid known actions preserve original penalties.",Planned — not implemented
+P3-11,3,Lifetime,Refresh/reconnect restores latest snapshot without auto-stepping; session expiry is visible; deleting a session releases its state.,Planned — not implemented
+P4-01,4,Visual hierarchy,"At1440x900 and1920x1080, scene region is60–65% of main width; Earth fills75–85% of scene height; HUD/control bar never cover its limb.",Planned — not implemented
+P4-02,4,Realism,"Locally sourced surface/cloud/night textures, shaded oceans/continents, thin atmosphere and metallic satellite with solar panels render as separate3D objects; no flattened reference background.",Planned — not implemented
+P4-03,4,Sector truth,Exactly six labels; S1 maps0 and S6 maps5; highlights follow backend sector; wrap5→0 animates forward once; window overlays match Config.,Planned — not implemented
+P4-04,4,Lighting truth,"Satellite recharge lighting follows telemetry sunlight, and contact/cloud cues follow backend flags even when illustrative globe geometry differs.",Planned — not implemented
+P4-05,4,Mission truth,"Mission IDs, priority and deadlines match telemetry; capture alone never displays delivered; exact-deadline delivery remains valid.",Planned — not implemented
+P4-06,4,Interactions,Drag/zoom/home camera work without changing env state; foreground DOM HUD stays readable; controls have keyboard focus and names.,Planned — not implemented
+P4-07,4,Playback,Play/Pause/Next/Reset and0.5x/1x/2x/4x work; a completed command animates once; pause prevents the next tick and hidden-tab catch-up is disabled.,Planned — not implemented
+P4-08,4,Effects,"CAPTURE footprint, TRANSMIT link, RECHARGE solar cue and IDLE quiet state follow actual valid events; failed actions have no successful effect.",Planned — not implemented
+P4-09,4,Responsive,1366x768 remains usable;1024-wide HUD collapses to a drawer;720-wide layout stacks without horizontal scrolling; controls remain available.,Planned — not implemented
+P4-10,4,Accessibility,"Normal text contrast≥4.5:1, large text/UI indicators≥3:1;32px desktop targets/44px touch; text+icons for status; reduced motion disables decorative movement.",Planned — not implemented
+P4-11,4,Performance,"On declared test hardware, single scene targets≥50FPS median at1080p; four-view mode≥30FPS; asset bundle≤25MB; bounded DPR≤1.5; dispose GPU resources on view changes.",Planned — not implemented
+P4-12,4,Offline,"After setup, browser-network inspection shows no external runtime requests for textures, scripts, fonts, telemetry or charts; licenses available locally.",Planned — not implemented
+P4-13,4,Failure states,"Missing assets, WebGL2 failure/context loss and backend disconnection show honest recovery states, never fabricated live values.",Planned — not implemented
+P5-01,5,Single Agent,"All three learners, ensemble and baseline can run via one shared Mission Control scene; baseline shows Q unavailable.",Planned — not implemented
+P5-02,5,All in One,Q-Learning/SARSA/Expected SARSA/Ensemble have independent environments and policy copies with identical config/seeds; lockstep advances active rollouts once.,Planned — not implemented
+P5-03,5,Comparison termination,Ended controllers freeze while surviving controllers continue; their snapshots/metrics remain readable; early termination never stalls the group.,Planned — not implemented
+P5-04,5,Q and votes,Display four actual Q-values per learner with masks and seen-state badge; show recorded member votes and exact majority/Q-sum/lowest-ID tie explanation.,Planned — not implemented
+P5-05,5,Interventions,Emergency/outage controls are labeled modified demonstration; state/mask/decision refresh at same tick; comparison interventions apply to all active rollouts or comparison mode is exited.,Planned — not implemented
+P5-06,5,Replay,Export/import recorded actions and interventions reproduces terminal snapshot; seek works without running agent inference; malformed/version-mismatched records fail clearly.,Planned — not implemented
+P5-07,5,Replay provenance,"Old env-only replays show votes unavailable; new decision traces carry model hashes, seeds, revision and commands; historical values are never reconstructed as observed facts.",Planned — not implemented
+P5-08,5,Navigation,All six pages load; page switching preserves paused session; leaving a live view auto-pauses; selectors create a fresh session only on Apply.,Planned — not implemented
+P6-01,6,Training,"Train only a selected learning agent; job uses private model and existing episode/update methods, records exact epsilon schedule and writes a unique run folder.",Planned — not implemented
+P6-02,6,Progress and cancellation,CPU training is outside ASGI process; progress arrives at episode boundaries; cancel completes current episode then saves partial history/model with incomplete status.,Planned — not implemented
+P6-03,6,Evaluation fairness,Require positive episode counts and held-out seed ranges excluding every compared model training range; matching signatures or explicit robustness labels.,Planned — not implemented
+P6-04,6,Saved results,All54 CSVs and two JSON summaries remain read-only; primary tables reproduce their values; percentages/fractions and differing seed sets stay distinct.,Planned — not implemented
+P6-05,6,Learning curves,Plot raw history or explicit1000-episode blocks from actual rows; training/evaluation metrics are separate; no unsupported convergence/superiority claim.,Planned — not implemented
+P6-06,6,Job resilience,A failed/cancelled job cannot overwrite archived data; partial runs are labeled; existing interactive sessions stay responsive.,Planned — not implemented
+P7-01,7,Regression,"All41 existing tests pass alongside targeted adapter, browser and replay tests; six-tick fixture reward39.4/battery3/two deliveries remains exact.",Planned — not implemented
+P7-02,7,Asset rights,Each shipped third-party binary has exact source/retrieval date/hash/credit/license evidence and retained notices; unresolved assets are replaced before release.,Planned — not implemented
+P7-03,7,Visual review,"Side-by-side approval against primary mockup at1440x900; no oversized chart cards, decorative telemetry, persistent side nav or screenshot-backed controls.",Planned — not implemented
+P7-04,7,Handoff,"Offline setup/run guide, asset credits, experiment/replay schemas and known limits are documented; source/model/result hashes verified again.",Planned — not implemented

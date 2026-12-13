@@ -13,3 +13,6 @@ venv/
 # Operating-system metadata
 .DS_Store
 Thumbs.db
+
+# Optional browser-test dependencies
+node_modules/

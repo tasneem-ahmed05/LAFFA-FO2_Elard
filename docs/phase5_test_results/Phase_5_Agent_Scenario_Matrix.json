@@ -1,0 +1,352 @@
+[
+  {
+    "agent": "q_learning",
+    "scenario": "normal",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "q_learning",
+    "scenario": "low_battery",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "q_learning",
+    "scenario": "cloudy",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "q_learning",
+    "scenario": "outage",
+    "steps": 24,
+    "reward": 19.599999999999994,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "q_learning",
+    "scenario": "stress",
+    "steps": 24,
+    "reward": 31.59999999999998,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "sarsa",
+    "scenario": "normal",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "sarsa",
+    "scenario": "low_battery",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "sarsa",
+    "scenario": "cloudy",
+    "steps": 24,
+    "reward": 19.6,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "sarsa",
+    "scenario": "outage",
+    "steps": 24,
+    "reward": 19.599999999999994,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "sarsa",
+    "scenario": "stress",
+    "steps": 24,
+    "reward": 31.59999999999998,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "expected_sarsa",
+    "scenario": "normal",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "expected_sarsa",
+    "scenario": "low_battery",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "expected_sarsa",
+    "scenario": "cloudy",
+    "steps": 24,
+    "reward": 19.6,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "expected_sarsa",
+    "scenario": "outage",
+    "steps": 24,
+    "reward": 7.599999999999996,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "expected_sarsa",
+    "scenario": "stress",
+    "steps": 24,
+    "reward": 67.59999999999998,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": true
+  },
+  {
+    "agent": "ensemble",
+    "scenario": "normal",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "ensemble",
+    "scenario": "low_battery",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "ensemble",
+    "scenario": "cloudy",
+    "steps": 24,
+    "reward": 19.6,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "ensemble",
+    "scenario": "outage",
+    "steps": 24,
+    "reward": 19.599999999999994,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "ensemble",
+    "scenario": "stress",
+    "steps": 24,
+    "reward": 31.59999999999998,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "baseline",
+    "scenario": "normal",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "baseline",
+    "scenario": "low_battery",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "baseline",
+    "scenario": "cloudy",
+    "steps": 24,
+    "reward": 31.599999999999987,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "baseline",
+    "scenario": "outage",
+    "steps": 24,
+    "reward": 7.599999999999996,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": false
+  },
+  {
+    "agent": "baseline",
+    "scenario": "stress",
+    "steps": 24,
+    "reward": 67.59999999999998,
+    "actions": [
+      "CAPTURE",
+      "IDLE",
+      "RECHARGE",
+      "TRANSMIT"
+    ],
+    "termination": "horizon_reached",
+    "success": true
+  }
+]

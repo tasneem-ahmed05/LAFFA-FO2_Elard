@@ -1,0 +1,15 @@
+PASS Next Step serializes rapid requests
+PASS Pause permits committed step but never schedules another
+PASS Autoplay stops at terminal
+PASS Reset ignores an obsolete in-flight response
+PASS Old create-session response cannot replace a newer reset
+PASS Reset cancels an obsolete visual transition
+PASS Ambiguous network failure reads state without retrying step
+PASS Unavailable recovery blocks playback until reset
+PASS All requested speeds govern transition duration
+PASS Reject stale response revision
+PASS Split votes are labeled as ties, never majority decisions
+PASS Every observed successful action has the expected effect
+PASS Invalid capture/transmit/recharge never show a successful effect
+PASS All warning classes come from actual environment outcomes
+14 tests passed

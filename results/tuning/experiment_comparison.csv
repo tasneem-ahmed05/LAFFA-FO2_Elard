@@ -1,0 +1,4 @@
+experiment,episodes,alpha,gamma,epsilon_decay,q_table_states,average_reward,success_rate,survival_rate,model_path
+exp_10k,10000,0.1,0.99,0.999,1560,44.494,63.8,100.0,models\tuning\exp_10k_model.json
+exp_50k,50000,0.1,0.99,0.999,1669,48.646,71.7,100.0,models\tuning\exp_50k_model.json
+exp_100k,100000,0.1,0.99,0.999,1703,49.654,74.5,100.0,models\tuning\exp_100k_model.json

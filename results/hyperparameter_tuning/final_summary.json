@@ -1,0 +1,20 @@
+{
+    "best_experiment": {
+        "experiment": "lower_gamma",
+        "episodes": 100000,
+        "alpha": 0.1,
+        "gamma": 0.95,
+        "epsilon_decay": 0.999,
+        "q_table_states": 1718,
+        "average_reward": 49.702,
+        "success_rate": 74.5,
+        "survival_rate": 100.0,
+        "model_path": "models\\hyperparameter_tuning\\lower_gamma_model.json"
+    },
+    "final_test": {
+        "average_reward": 49.99,
+        "success_rate": 72.5,
+        "survival_rate": 100.0
+    },
+    "final_model_path": "models\\hyperparameter_tuning\\optimized_q_learning_model.json"
+}

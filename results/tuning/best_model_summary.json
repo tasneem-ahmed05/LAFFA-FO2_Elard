@@ -1,0 +1,19 @@
+{
+    "best_experiment": {
+        "experiment": "exp_100k",
+        "episodes": 100000,
+        "alpha": 0.1,
+        "gamma": 0.99,
+        "epsilon_decay": 0.999,
+        "q_table_states": 1703,
+        "average_reward": 49.654,
+        "success_rate": 74.5,
+        "survival_rate": 100.0,
+        "model_path": "models\\tuning\\exp_100k_model.json"
+    },
+    "final_test": {
+        "average_reward": 48.43,
+        "success_rate": 73.1,
+        "survival_rate": 100.0
+    }
+}

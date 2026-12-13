@@ -1,0 +1,1434 @@
+{
+  "start_request": {},
+  "start_response": {
+    "schema_version": "1.0",
+    "session_id": "4c89035e-6838-49eb-a189-3f7ce15519f9",
+    "episode_id": "8d05be93-4b1c-47f8-b3db-0763aae1a50d",
+    "revision": 0,
+    "settings": {
+      "agent": "ensemble",
+      "scenario": "normal",
+      "seed": 20000,
+      "policy_seed": 12345,
+      "robustness": false,
+      "parameters": {}
+    },
+    "models": [
+      {
+        "agent": "q_learning",
+        "file": "models/q_learning_model.json",
+        "sha256": "2ae1d53592816de0092d8bd6595d672f8195c0a1e96e0c504a8e6a1c43b9f3b5",
+        "metadata": {
+          "scenario": "normal",
+          "episodes": 10000,
+          "training_seed_start": 1000,
+          "training_seed_end": 10999,
+          "agent_seed": 42,
+          "environment_version": "1.0.0",
+          "environment_config": {
+            "horizon": 24,
+            "battery_capacity": 6,
+            "initial_battery": 6,
+            "capture_cost": 2,
+            "transmit_cost": 2,
+            "charge_gain": 3,
+            "routine_lifetime": 6,
+            "emergency_lifetime": 4,
+            "emergency_probability": 0.35,
+            "cloud_probability": 0.2,
+            "outage_probability": 0.1,
+            "outage_duration": 2,
+            "sunlight_sectors": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "ground_sectors": [
+              2,
+              5
+            ],
+            "routine_sectors": [
+              2,
+              3
+            ],
+            "emergency_sectors": [
+              0,
+              1
+            ],
+            "delivery_reward": 10.0,
+            "missed_penalty": 2.0,
+            "step_penalty": 0.1,
+            "invalid_penalty": 2.0,
+            "success_threshold": 0.6
+          },
+          "config_signature": "484106d14c0728443cec73288dd73bc30a310bb1277e85c9ea3aa644fd06cfc9"
+        },
+        "states": 1560
+      },
+      {
+        "agent": "sarsa",
+        "file": "models/sarsa_model.json",
+        "sha256": "b1d9b494a286b6d8b30bc42e61ba9c360109a085dc81a979784a875bb983b98a",
+        "metadata": {
+          "algorithm": "SARSA",
+          "scenario": "normal",
+          "episodes": 10000,
+          "training_seed_start": 1000,
+          "training_seed_end": 10999,
+          "agent_seed": 42,
+          "environment_version": "1.0.0",
+          "environment_config": {
+            "horizon": 24,
+            "battery_capacity": 6,
+            "initial_battery": 6,
+            "capture_cost": 2,
+            "transmit_cost": 2,
+            "charge_gain": 3,
+            "routine_lifetime": 6,
+            "emergency_lifetime": 4,
+            "emergency_probability": 0.35,
+            "cloud_probability": 0.2,
+            "outage_probability": 0.1,
+            "outage_duration": 2,
+            "sunlight_sectors": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "ground_sectors": [
+              2,
+              5
+            ],
+            "routine_sectors": [
+              2,
+              3
+            ],
+            "emergency_sectors": [
+              0,
+              1
+            ],
+            "delivery_reward": 10.0,
+            "missed_penalty": 2.0,
+            "step_penalty": 0.1,
+            "invalid_penalty": 2.0,
+            "success_threshold": 0.6
+          },
+          "config_signature": "484106d14c0728443cec73288dd73bc30a310bb1277e85c9ea3aa644fd06cfc9"
+        },
+        "states": 1575
+      },
+      {
+        "agent": "expected_sarsa",
+        "file": "models/expected_sarsa_person4_model.json",
+        "sha256": "5753a7bdd6b57a36fd4a12bbe1a6d17c40ea4c9adc9827b2b57cd90e2ab638df",
+        "metadata": {
+          "algorithm": "Expected SARSA",
+          "scenario": "normal",
+          "episodes": 10000,
+          "training_seed_start": 1000,
+          "training_seed_end": 10999,
+          "agent_seed": 42,
+          "environment_version": "1.0.0",
+          "environment_config": {
+            "horizon": 24,
+            "battery_capacity": 6,
+            "initial_battery": 6,
+            "capture_cost": 2,
+            "transmit_cost": 2,
+            "charge_gain": 3,
+            "routine_lifetime": 6,
+            "emergency_lifetime": 4,
+            "emergency_probability": 0.35,
+            "cloud_probability": 0.2,
+            "outage_probability": 0.1,
+            "outage_duration": 2,
+            "sunlight_sectors": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "ground_sectors": [
+              2,
+              5
+            ],
+            "routine_sectors": [
+              2,
+              3
+            ],
+            "emergency_sectors": [
+              0,
+              1
+            ],
+            "delivery_reward": 10.0,
+            "missed_penalty": 2.0,
+            "step_penalty": 0.1,
+            "invalid_penalty": 2.0,
+            "success_threshold": 0.6
+          },
+          "config_signature": "484106d14c0728443cec73288dd73bc30a310bb1277e85c9ea3aa644fd06cfc9"
+        },
+        "states": 1586
+      }
+    ],
+    "snapshot": {
+      "environment_version": "1.0.0",
+      "config_signature": "484106d14c0728443cec73288dd73bc30a310bb1277e85c9ea3aa644fd06cfc9",
+      "seed": 20000,
+      "tick": 0,
+      "sector": 0,
+      "command_index": 0,
+      "orbit_angle_degrees": 0.0,
+      "orbit_sectors": 6,
+      "config": {
+        "horizon": 24,
+        "battery_capacity": 6,
+        "initial_battery": 6,
+        "capture_cost": 2,
+        "transmit_cost": 2,
+        "charge_gain": 3,
+        "routine_lifetime": 6,
+        "emergency_lifetime": 4,
+        "emergency_probability": 0.35,
+        "cloud_probability": 0.2,
+        "outage_probability": 0.1,
+        "outage_duration": 2,
+        "sunlight_sectors": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "ground_sectors": [
+          2,
+          5
+        ],
+        "routine_sectors": [
+          2,
+          3
+        ],
+        "emergency_sectors": [
+          0,
+          1
+        ],
+        "delivery_reward": 10.0,
+        "missed_penalty": 2.0,
+        "step_penalty": 0.1,
+        "invalid_penalty": 2.0,
+        "success_threshold": 0.6
+      },
+      "state": [
+        24,
+        6,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0
+      ],
+      "state_fields": [
+        "ticks_left",
+        "battery",
+        "cloudy",
+        "outage_left",
+        "routine_status",
+        "routine_ttl",
+        "emergency_status",
+        "emergency_ttl"
+      ],
+      "battery": 6,
+      "battery_capacity": 6,
+      "storage_used": 0,
+      "storage_capacity": 1,
+      "sunlight": true,
+      "cloudy": false,
+      "outage_left": 0,
+      "ground_window": false,
+      "ground_available": false,
+      "capture_target_id": null,
+      "missions": [
+        {
+          "id": 1,
+          "kind": "routine",
+          "priority": 1,
+          "created_at": 0,
+          "deadline": 6,
+          "status": "pending",
+          "captured_at": null,
+          "resolved_at": null
+        }
+      ],
+      "valid_actions": [
+        0
+      ],
+      "action_mask": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "constraints": {
+        "IDLE": [],
+        "CAPTURE": [
+          "no pending mission in observation window"
+        ],
+        "TRANSMIT": [
+          "no stored image",
+          "outside communication window"
+        ],
+        "RECHARGE": [
+          "battery already full"
+        ]
+      },
+      "events": [
+        {
+          "tick": 0,
+          "type": "reset",
+          "seed": 20000
+        },
+        {
+          "tick": 0,
+          "type": "mission_arrived",
+          "mission_id": 1,
+          "kind": "routine",
+          "priority": 1,
+          "deadline": 6
+        }
+      ],
+      "last_action": null,
+      "reward_terms": {},
+      "total_reward": 0.0,
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null,
+      "metrics": {
+        "missions_offered": 1,
+        "missions_delivered": 0,
+        "missions_missed": 0,
+        "priority_offered": 1,
+        "priority_delivered": 0,
+        "weighted_delivery_fraction": 0.0,
+        "completion_fraction": 0.0,
+        "emergencies_missed": 0,
+        "survived": false,
+        "success": false,
+        "energy_consumed": 0,
+        "energy_charged": 0,
+        "storage_utilization": 0.0,
+        "invalid_actions": 0
+      }
+    },
+    "readable": {
+      "state_named": {
+        "ticks_left": 24,
+        "battery": 6,
+        "cloudy": 0,
+        "outage_left": 0,
+        "routine_status": 1,
+        "routine_ttl": 6,
+        "emergency_status": 0,
+        "emergency_ttl": 0
+      },
+      "sector_label": "S1",
+      "steps_remaining": 24,
+      "active_missions": [
+        {
+          "id": 1,
+          "kind": "routine",
+          "priority": 1,
+          "created_at": 0,
+          "deadline": 6,
+          "status": "pending",
+          "captured_at": null,
+          "resolved_at": null,
+          "ticks_remaining": 6
+        }
+      ],
+      "actions": [
+        {
+          "id": 0,
+          "name": "IDLE",
+          "valid": true,
+          "reasons": []
+        },
+        {
+          "id": 1,
+          "name": "CAPTURE",
+          "valid": false,
+          "reasons": [
+            "no pending mission in observation window"
+          ]
+        },
+        {
+          "id": 2,
+          "name": "TRANSMIT",
+          "valid": false,
+          "reasons": [
+            "no stored image",
+            "outside communication window"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "RECHARGE",
+          "valid": false,
+          "reasons": [
+            "battery already full"
+          ]
+        }
+      ]
+    },
+    "transition": null,
+    "next_decision": {
+      "decision_id": "d2f0928d-b311-4117-afef-4dd75dc669c9",
+      "revision": 0,
+      "controller": "ensemble",
+      "state": [
+        24,
+        6,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0
+      ],
+      "selected_action": {
+        "id": 0,
+        "name": "IDLE"
+      },
+      "valid_actions": [
+        0
+      ],
+      "recommendations": [
+        {
+          "agent": "q_learning",
+          "action": {
+            "id": 0,
+            "name": "IDLE"
+          },
+          "state_seen": true,
+          "q_values": [
+            33.48909399203595,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "agent": "sarsa",
+          "action": {
+            "id": 0,
+            "name": "IDLE"
+          },
+          "state_seen": true,
+          "q_values": [
+            24.065472484110035,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "agent": "expected_sarsa",
+          "action": {
+            "id": 0,
+            "name": "IDLE"
+          },
+          "state_seen": true,
+          "q_values": [
+            24.214160778889234,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "votes": {
+        "IDLE": 3
+      },
+      "selection_method": "majority",
+      "tie_breaking": {
+        "used": false,
+        "method": null,
+        "candidates": [
+          {
+            "action": {
+              "id": 0,
+              "name": "IDLE"
+            },
+            "votes": 3,
+            "q_sum": 81.76872725503522,
+            "lowest_id_score": 0
+          }
+        ]
+      },
+      "q_value_order": [
+        "IDLE",
+        "CAPTURE",
+        "TRANSMIT",
+        "RECHARGE"
+      ],
+      "note": "Actual inherited greedy policy; unknown states read zero"
+    }
+  },
+  "step_request": {
+    "command_id": "46d2da28-8778-41e6-acfd-4c91c476268b",
+    "expected_revision": 0,
+    "op": "step"
+  },
+  "step_response": {
+    "schema_version": "1.0",
+    "session_id": "4c89035e-6838-49eb-a189-3f7ce15519f9",
+    "episode_id": "8d05be93-4b1c-47f8-b3db-0763aae1a50d",
+    "revision": 1,
+    "settings": {
+      "agent": "ensemble",
+      "scenario": "normal",
+      "seed": 20000,
+      "policy_seed": 12345,
+      "robustness": false,
+      "parameters": {}
+    },
+    "models": [
+      {
+        "agent": "q_learning",
+        "file": "models/q_learning_model.json",
+        "sha256": "2ae1d53592816de0092d8bd6595d672f8195c0a1e96e0c504a8e6a1c43b9f3b5",
+        "metadata": {
+          "scenario": "normal",
+          "episodes": 10000,
+          "training_seed_start": 1000,
+          "training_seed_end": 10999,
+          "agent_seed": 42,
+          "environment_version": "1.0.0",
+          "environment_config": {
+            "horizon": 24,
+            "battery_capacity": 6,
+            "initial_battery": 6,
+            "capture_cost": 2,
+            "transmit_cost": 2,
+            "charge_gain": 3,
+            "routine_lifetime": 6,
+            "emergency_lifetime": 4,
+            "emergency_probability": 0.35,
+            "cloud_probability": 0.2,
+            "outage_probability": 0.1,
+            "outage_duration": 2,
+            "sunlight_sectors": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "ground_sectors": [
+              2,
+              5
+            ],
+            "routine_sectors": [
+              2,
+              3
+            ],
+            "emergency_sectors": [
+              0,
+              1
+            ],
+            "delivery_reward": 10.0,
+            "missed_penalty": 2.0,
+            "step_penalty": 0.1,
+            "invalid_penalty": 2.0,
+            "success_threshold": 0.6
+          },
+          "config_signature": "484106d14c0728443cec73288dd73bc30a310bb1277e85c9ea3aa644fd06cfc9"
+        },
+        "states": 1560
+      },
+      {
+        "agent": "sarsa",
+        "file": "models/sarsa_model.json",
+        "sha256": "b1d9b494a286b6d8b30bc42e61ba9c360109a085dc81a979784a875bb983b98a",
+        "metadata": {
+          "algorithm": "SARSA",
+          "scenario": "normal",
+          "episodes": 10000,
+          "training_seed_start": 1000,
+          "training_seed_end": 10999,
+          "agent_seed": 42,
+          "environment_version": "1.0.0",
+          "environment_config": {
+            "horizon": 24,
+            "battery_capacity": 6,
+            "initial_battery": 6,
+            "capture_cost": 2,
+            "transmit_cost": 2,
+            "charge_gain": 3,
+            "routine_lifetime": 6,
+            "emergency_lifetime": 4,
+            "emergency_probability": 0.35,
+            "cloud_probability": 0.2,
+            "outage_probability": 0.1,
+            "outage_duration": 2,
+            "sunlight_sectors": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "ground_sectors": [
+              2,
+              5
+            ],
+            "routine_sectors": [
+              2,
+              3
+            ],
+            "emergency_sectors": [
+              0,
+              1
+            ],
+            "delivery_reward": 10.0,
+            "missed_penalty": 2.0,
+            "step_penalty": 0.1,
+            "invalid_penalty": 2.0,
+            "success_threshold": 0.6
+          },
+          "config_signature": "484106d14c0728443cec73288dd73bc30a310bb1277e85c9ea3aa644fd06cfc9"
+        },
+        "states": 1575
+      },
+      {
+        "agent": "expected_sarsa",
+        "file": "models/expected_sarsa_person4_model.json",
+        "sha256": "5753a7bdd6b57a36fd4a12bbe1a6d17c40ea4c9adc9827b2b57cd90e2ab638df",
+        "metadata": {
+          "algorithm": "Expected SARSA",
+          "scenario": "normal",
+          "episodes": 10000,
+          "training_seed_start": 1000,
+          "training_seed_end": 10999,
+          "agent_seed": 42,
+          "environment_version": "1.0.0",
+          "environment_config": {
+            "horizon": 24,
+            "battery_capacity": 6,
+            "initial_battery": 6,
+            "capture_cost": 2,
+            "transmit_cost": 2,
+            "charge_gain": 3,
+            "routine_lifetime": 6,
+            "emergency_lifetime": 4,
+            "emergency_probability": 0.35,
+            "cloud_probability": 0.2,
+            "outage_probability": 0.1,
+            "outage_duration": 2,
+            "sunlight_sectors": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "ground_sectors": [
+              2,
+              5
+            ],
+            "routine_sectors": [
+              2,
+              3
+            ],
+            "emergency_sectors": [
+              0,
+              1
+            ],
+            "delivery_reward": 10.0,
+            "missed_penalty": 2.0,
+            "step_penalty": 0.1,
+            "invalid_penalty": 2.0,
+            "success_threshold": 0.6
+          },
+          "config_signature": "484106d14c0728443cec73288dd73bc30a310bb1277e85c9ea3aa644fd06cfc9"
+        },
+        "states": 1586
+      }
+    ],
+    "snapshot": {
+      "environment_version": "1.0.0",
+      "config_signature": "484106d14c0728443cec73288dd73bc30a310bb1277e85c9ea3aa644fd06cfc9",
+      "seed": 20000,
+      "tick": 1,
+      "sector": 1,
+      "command_index": 1,
+      "orbit_angle_degrees": 60.0,
+      "orbit_sectors": 6,
+      "config": {
+        "horizon": 24,
+        "battery_capacity": 6,
+        "initial_battery": 6,
+        "capture_cost": 2,
+        "transmit_cost": 2,
+        "charge_gain": 3,
+        "routine_lifetime": 6,
+        "emergency_lifetime": 4,
+        "emergency_probability": 0.35,
+        "cloud_probability": 0.2,
+        "outage_probability": 0.1,
+        "outage_duration": 2,
+        "sunlight_sectors": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "ground_sectors": [
+          2,
+          5
+        ],
+        "routine_sectors": [
+          2,
+          3
+        ],
+        "emergency_sectors": [
+          0,
+          1
+        ],
+        "delivery_reward": 10.0,
+        "missed_penalty": 2.0,
+        "step_penalty": 0.1,
+        "invalid_penalty": 2.0,
+        "success_threshold": 0.6
+      },
+      "state": [
+        23,
+        5,
+        0,
+        0,
+        1,
+        5,
+        0,
+        0
+      ],
+      "state_fields": [
+        "ticks_left",
+        "battery",
+        "cloudy",
+        "outage_left",
+        "routine_status",
+        "routine_ttl",
+        "emergency_status",
+        "emergency_ttl"
+      ],
+      "battery": 5,
+      "battery_capacity": 6,
+      "storage_used": 0,
+      "storage_capacity": 1,
+      "sunlight": true,
+      "cloudy": false,
+      "outage_left": 0,
+      "ground_window": false,
+      "ground_available": false,
+      "capture_target_id": null,
+      "missions": [
+        {
+          "id": 1,
+          "kind": "routine",
+          "priority": 1,
+          "created_at": 0,
+          "deadline": 6,
+          "status": "pending",
+          "captured_at": null,
+          "resolved_at": null
+        }
+      ],
+      "valid_actions": [
+        0,
+        3
+      ],
+      "action_mask": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "constraints": {
+        "IDLE": [],
+        "CAPTURE": [
+          "no pending mission in observation window"
+        ],
+        "TRANSMIT": [
+          "no stored image",
+          "outside communication window"
+        ],
+        "RECHARGE": []
+      },
+      "events": [
+        {
+          "tick": 0,
+          "type": "action",
+          "action": "IDLE",
+          "valid": true,
+          "mission_id": null,
+          "battery_before": 6,
+          "battery_after": 5,
+          "completes_at": 1
+        },
+        {
+          "tick": 1,
+          "type": "orbit_advanced",
+          "from_sector": 0,
+          "to_sector": 1,
+          "from_tick": 0
+        }
+      ],
+      "last_action": 0,
+      "reward_terms": {
+        "time": -0.1,
+        "invalid": 0.0,
+        "delivery": 0.0,
+        "missed": 0.0,
+        "failure": 0.0
+      },
+      "total_reward": -0.1,
+      "terminated": false,
+      "truncated": false,
+      "termination_reason": null,
+      "metrics": {
+        "missions_offered": 1,
+        "missions_delivered": 0,
+        "missions_missed": 0,
+        "priority_offered": 1,
+        "priority_delivered": 0,
+        "weighted_delivery_fraction": 0.0,
+        "completion_fraction": 0.0,
+        "emergencies_missed": 0,
+        "survived": false,
+        "success": false,
+        "energy_consumed": 1,
+        "energy_charged": 0,
+        "storage_utilization": 0.0,
+        "invalid_actions": 0
+      }
+    },
+    "readable": {
+      "state_named": {
+        "ticks_left": 23,
+        "battery": 5,
+        "cloudy": 0,
+        "outage_left": 0,
+        "routine_status": 1,
+        "routine_ttl": 5,
+        "emergency_status": 0,
+        "emergency_ttl": 0
+      },
+      "sector_label": "S2",
+      "steps_remaining": 23,
+      "active_missions": [
+        {
+          "id": 1,
+          "kind": "routine",
+          "priority": 1,
+          "created_at": 0,
+          "deadline": 6,
+          "status": "pending",
+          "captured_at": null,
+          "resolved_at": null,
+          "ticks_remaining": 5
+        }
+      ],
+      "actions": [
+        {
+          "id": 0,
+          "name": "IDLE",
+          "valid": true,
+          "reasons": []
+        },
+        {
+          "id": 1,
+          "name": "CAPTURE",
+          "valid": false,
+          "reasons": [
+            "no pending mission in observation window"
+          ]
+        },
+        {
+          "id": 2,
+          "name": "TRANSMIT",
+          "valid": false,
+          "reasons": [
+            "no stored image",
+            "outside communication window"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "RECHARGE",
+          "valid": true,
+          "reasons": []
+        }
+      ]
+    },
+    "transition": {
+      "pre_state": [
+        24,
+        6,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0
+      ],
+      "pre_snapshot": {
+        "environment_version": "1.0.0",
+        "config_signature": "484106d14c0728443cec73288dd73bc30a310bb1277e85c9ea3aa644fd06cfc9",
+        "seed": 20000,
+        "tick": 0,
+        "sector": 0,
+        "command_index": 0,
+        "orbit_angle_degrees": 0.0,
+        "orbit_sectors": 6,
+        "config": {
+          "horizon": 24,
+          "battery_capacity": 6,
+          "initial_battery": 6,
+          "capture_cost": 2,
+          "transmit_cost": 2,
+          "charge_gain": 3,
+          "routine_lifetime": 6,
+          "emergency_lifetime": 4,
+          "emergency_probability": 0.35,
+          "cloud_probability": 0.2,
+          "outage_probability": 0.1,
+          "outage_duration": 2,
+          "sunlight_sectors": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "ground_sectors": [
+            2,
+            5
+          ],
+          "routine_sectors": [
+            2,
+            3
+          ],
+          "emergency_sectors": [
+            0,
+            1
+          ],
+          "delivery_reward": 10.0,
+          "missed_penalty": 2.0,
+          "step_penalty": 0.1,
+          "invalid_penalty": 2.0,
+          "success_threshold": 0.6
+        },
+        "state": [
+          24,
+          6,
+          0,
+          0,
+          1,
+          6,
+          0,
+          0
+        ],
+        "state_fields": [
+          "ticks_left",
+          "battery",
+          "cloudy",
+          "outage_left",
+          "routine_status",
+          "routine_ttl",
+          "emergency_status",
+          "emergency_ttl"
+        ],
+        "battery": 6,
+        "battery_capacity": 6,
+        "storage_used": 0,
+        "storage_capacity": 1,
+        "sunlight": true,
+        "cloudy": false,
+        "outage_left": 0,
+        "ground_window": false,
+        "ground_available": false,
+        "capture_target_id": null,
+        "missions": [
+          {
+            "id": 1,
+            "kind": "routine",
+            "priority": 1,
+            "created_at": 0,
+            "deadline": 6,
+            "status": "pending",
+            "captured_at": null,
+            "resolved_at": null
+          }
+        ],
+        "valid_actions": [
+          0
+        ],
+        "action_mask": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "constraints": {
+          "IDLE": [],
+          "CAPTURE": [
+            "no pending mission in observation window"
+          ],
+          "TRANSMIT": [
+            "no stored image",
+            "outside communication window"
+          ],
+          "RECHARGE": [
+            "battery already full"
+          ]
+        },
+        "events": [
+          {
+            "tick": 0,
+            "type": "reset",
+            "seed": 20000
+          },
+          {
+            "tick": 0,
+            "type": "mission_arrived",
+            "mission_id": 1,
+            "kind": "routine",
+            "priority": 1,
+            "deadline": 6
+          }
+        ],
+        "last_action": null,
+        "reward_terms": {},
+        "total_reward": 0.0,
+        "terminated": false,
+        "truncated": false,
+        "termination_reason": null,
+        "metrics": {
+          "missions_offered": 1,
+          "missions_delivered": 0,
+          "missions_missed": 0,
+          "priority_offered": 1,
+          "priority_delivered": 0,
+          "weighted_delivery_fraction": 0.0,
+          "completion_fraction": 0.0,
+          "emergencies_missed": 0,
+          "survived": false,
+          "success": false,
+          "energy_consumed": 0,
+          "energy_charged": 0,
+          "storage_utilization": 0.0,
+          "invalid_actions": 0
+        }
+      },
+      "executed_decision": {
+        "decision_id": "d2f0928d-b311-4117-afef-4dd75dc669c9",
+        "revision": 0,
+        "controller": "ensemble",
+        "state": [
+          24,
+          6,
+          0,
+          0,
+          1,
+          6,
+          0,
+          0
+        ],
+        "selected_action": {
+          "id": 0,
+          "name": "IDLE"
+        },
+        "valid_actions": [
+          0
+        ],
+        "recommendations": [
+          {
+            "agent": "q_learning",
+            "action": {
+              "id": 0,
+              "name": "IDLE"
+            },
+            "state_seen": true,
+            "q_values": [
+              33.48909399203595,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "agent": "sarsa",
+            "action": {
+              "id": 0,
+              "name": "IDLE"
+            },
+            "state_seen": true,
+            "q_values": [
+              24.065472484110035,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "agent": "expected_sarsa",
+            "action": {
+              "id": 0,
+              "name": "IDLE"
+            },
+            "state_seen": true,
+            "q_values": [
+              24.214160778889234,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "votes": {
+          "IDLE": 3
+        },
+        "selection_method": "majority",
+        "tie_breaking": {
+          "used": false,
+          "method": null,
+          "candidates": [
+            {
+              "action": {
+                "id": 0,
+                "name": "IDLE"
+              },
+              "votes": 3,
+              "q_sum": 81.76872725503522,
+              "lowest_id_score": 0
+            }
+          ]
+        },
+        "q_value_order": [
+          "IDLE",
+          "CAPTURE",
+          "TRANSMIT",
+          "RECHARGE"
+        ],
+        "note": "Actual inherited greedy policy; unknown states read zero"
+      },
+      "source": "policy",
+      "executed_action": {
+        "id": 0,
+        "name": "IDLE"
+      },
+      "reward": -0.1,
+      "reward_terms": {
+        "time": -0.1,
+        "invalid": 0.0,
+        "delivery": 0.0,
+        "missed": 0.0,
+        "failure": 0.0
+      },
+      "total_reward": -0.1,
+      "next_state": [
+        23,
+        5,
+        0,
+        0,
+        1,
+        5,
+        0,
+        0
+      ],
+      "post_snapshot": {
+        "environment_version": "1.0.0",
+        "config_signature": "484106d14c0728443cec73288dd73bc30a310bb1277e85c9ea3aa644fd06cfc9",
+        "seed": 20000,
+        "tick": 1,
+        "sector": 1,
+        "command_index": 1,
+        "orbit_angle_degrees": 60.0,
+        "orbit_sectors": 6,
+        "config": {
+          "horizon": 24,
+          "battery_capacity": 6,
+          "initial_battery": 6,
+          "capture_cost": 2,
+          "transmit_cost": 2,
+          "charge_gain": 3,
+          "routine_lifetime": 6,
+          "emergency_lifetime": 4,
+          "emergency_probability": 0.35,
+          "cloud_probability": 0.2,
+          "outage_probability": 0.1,
+          "outage_duration": 2,
+          "sunlight_sectors": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "ground_sectors": [
+            2,
+            5
+          ],
+          "routine_sectors": [
+            2,
+            3
+          ],
+          "emergency_sectors": [
+            0,
+            1
+          ],
+          "delivery_reward": 10.0,
+          "missed_penalty": 2.0,
+          "step_penalty": 0.1,
+          "invalid_penalty": 2.0,
+          "success_threshold": 0.6
+        },
+        "state": [
+          23,
+          5,
+          0,
+          0,
+          1,
+          5,
+          0,
+          0
+        ],
+        "state_fields": [
+          "ticks_left",
+          "battery",
+          "cloudy",
+          "outage_left",
+          "routine_status",
+          "routine_ttl",
+          "emergency_status",
+          "emergency_ttl"
+        ],
+        "battery": 5,
+        "battery_capacity": 6,
+        "storage_used": 0,
+        "storage_capacity": 1,
+        "sunlight": true,
+        "cloudy": false,
+        "outage_left": 0,
+        "ground_window": false,
+        "ground_available": false,
+        "capture_target_id": null,
+        "missions": [
+          {
+            "id": 1,
+            "kind": "routine",
+            "priority": 1,
+            "created_at": 0,
+            "deadline": 6,
+            "status": "pending",
+            "captured_at": null,
+            "resolved_at": null
+          }
+        ],
+        "valid_actions": [
+          0,
+          3
+        ],
+        "action_mask": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "constraints": {
+          "IDLE": [],
+          "CAPTURE": [
+            "no pending mission in observation window"
+          ],
+          "TRANSMIT": [
+            "no stored image",
+            "outside communication window"
+          ],
+          "RECHARGE": []
+        },
+        "events": [
+          {
+            "tick": 0,
+            "type": "action",
+            "action": "IDLE",
+            "valid": true,
+            "mission_id": null,
+            "battery_before": 6,
+            "battery_after": 5,
+            "completes_at": 1
+          },
+          {
+            "tick": 1,
+            "type": "orbit_advanced",
+            "from_sector": 0,
+            "to_sector": 1,
+            "from_tick": 0
+          }
+        ],
+        "last_action": 0,
+        "reward_terms": {
+          "time": -0.1,
+          "invalid": 0.0,
+          "delivery": 0.0,
+          "missed": 0.0,
+          "failure": 0.0
+        },
+        "total_reward": -0.1,
+        "terminated": false,
+        "truncated": false,
+        "termination_reason": null,
+        "metrics": {
+          "missions_offered": 1,
+          "missions_delivered": 0,
+          "missions_missed": 0,
+          "priority_offered": 1,
+          "priority_delivered": 0,
+          "weighted_delivery_fraction": 0.0,
+          "completion_fraction": 0.0,
+          "emergencies_missed": 0,
+          "survived": false,
+          "success": false,
+          "energy_consumed": 1,
+          "energy_charged": 0,
+          "storage_utilization": 0.0,
+          "invalid_actions": 0
+        }
+      },
+      "terminated": false,
+      "truncated": false
+    },
+    "next_decision": {
+      "decision_id": "2109eb40-f62c-4edd-ac41-f33e83f236fa",
+      "revision": 1,
+      "controller": "ensemble",
+      "state": [
+        23,
+        5,
+        0,
+        0,
+        1,
+        5,
+        0,
+        0
+      ],
+      "selected_action": {
+        "id": 3,
+        "name": "RECHARGE"
+      },
+      "valid_actions": [
+        0,
+        3
+      ],
+      "recommendations": [
+        {
+          "agent": "q_learning",
+          "action": {
+            "id": 3,
+            "name": "RECHARGE"
+          },
+          "state_seen": true,
+          "q_values": [
+            8.795872921785683,
+            0.0,
+            0.0,
+            33.80951370428317
+          ]
+        },
+        {
+          "agent": "sarsa",
+          "action": {
+            "id": 3,
+            "name": "RECHARGE"
+          },
+          "state_seen": true,
+          "q_values": [
+            2.5132390586658846,
+            0.0,
+            0.0,
+            24.38758372831811
+          ]
+        },
+        {
+          "agent": "expected_sarsa",
+          "action": {
+            "id": 3,
+            "name": "RECHARGE"
+          },
+          "state_seen": true,
+          "q_values": [
+            4.287862461880239,
+            0.0,
+            0.0,
+            25.067284138788157
+          ]
+        }
+      ],
+      "votes": {
+        "RECHARGE": 3
+      },
+      "selection_method": "majority",
+      "tie_breaking": {
+        "used": false,
+        "method": null,
+        "candidates": [
+          {
+            "action": {
+              "id": 3,
+              "name": "RECHARGE"
+            },
+            "votes": 3,
+            "q_sum": 83.26438157138944,
+            "lowest_id_score": -3
+          }
+        ]
+      },
+      "q_value_order": [
+        "IDLE",
+        "CAPTURE",
+        "TRANSMIT",
+        "RECHARGE"
+      ],
+      "note": "Actual inherited greedy policy; unknown states read zero"
+    },
+    "command_id": "46d2da28-8778-41e6-acfd-4c91c476268b"
+  },
+  "saved_results_example": {
+    "dataset_id": "person4/comparison.csv",
+    "columns": [
+      "scenario",
+      "algorithm",
+      "episodes",
+      "average_reward",
+      "success_rate",
+      "survival_rate"
+    ],
+    "total_rows": 25,
+    "offset": 0,
+    "limit": 2,
+    "rows": [
+      {
+        "scenario": "normal",
+        "algorithm": "q_learning",
+        "episodes": "1000",
+        "average_reward": "44.494",
+        "success_rate": "63.0",
+        "survival_rate": "100.0"
+      },
+      {
+        "scenario": "normal",
+        "algorithm": "sarsa",
+        "episodes": "1000",
+        "average_reward": "42.4754",
+        "success_rate": "61.9",
+        "survival_rate": "99.9"
+      }
+    ],
+    "value_format": "CSV strings retained; booleans are True/False"
+  }
+}

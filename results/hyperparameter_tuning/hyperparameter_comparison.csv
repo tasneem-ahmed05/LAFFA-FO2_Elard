@@ -1,0 +1,6 @@
+experiment,episodes,alpha,gamma,epsilon_decay,q_table_states,average_reward,success_rate,survival_rate,model_path
+current_best,100000,0.1,0.99,0.999,1703,49.654,74.5,100.0,models\tuning\best_q_learning_model.json
+lower_alpha,100000,0.05,0.99,0.999,1684,47.566,69.7,100.0,models\hyperparameter_tuning\lower_alpha_model.json
+higher_alpha,100000,0.2,0.99,0.999,1720,49.498,73.5,100.0,models\hyperparameter_tuning\higher_alpha_model.json
+slower_epsilon_decay,100000,0.1,0.99,0.9999,1764,48.97,72.9,100.0,models\hyperparameter_tuning\slower_epsilon_decay_model.json
+lower_gamma,100000,0.1,0.95,0.999,1718,49.702,74.5,100.0,models\hyperparameter_tuning\lower_gamma_model.json

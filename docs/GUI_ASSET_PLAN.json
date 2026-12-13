@@ -1,0 +1,97 @@
+{
+  "reviewed_on": "2026-12-10",
+  "marker": "Person 4 — GUI Integration",
+  "runtime_assets_acquired": false,
+  "assets": [
+    {
+      "id": "earth-day",
+      "target": "gui/static/assets/earth/day-4k.jpg",
+      "source": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+      "creator": "NASA Earth Observatory / Reto Stöckli; copy exact selected-item credit",
+      "rights": "NASA media guidelines; source collection verified; exact monthly file credit/notice must be retained",
+      "status": "Selected collection; binary not acquired",
+      "acquire": "Choose one cloud-free global equirectangular month; resize to4096x2048 plus2048x1024 low tier; no baked atmosphere/clouds."
+    },
+    {
+      "id": "earth-cloud",
+      "target": "gui/static/assets/earth/clouds-4k.webp",
+      "source": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "creator": "NASA GSFC; Reto Stöckli, enhancements Robert Simmon",
+      "rights": "Item states freely available; NASA media guidelines apply; exact cloud-file rights/endpoint still to verify",
+      "status": "Candidate; legacy download links redirect to portal",
+      "acquire": "Obtain original standalone cloud layer via current NASA archive; if unresolved, author original procedural cloud texture and document origin; never scrape an unlicensed replacement."
+    },
+    {
+      "id": "earth-night",
+      "target": "gui/static/assets/earth/night-4k.jpg",
+      "source": "https://svs.gsfc.nasa.gov/30028/",
+      "creator": "NASA Earth Observatory image by Robert Simmon; Suomi NPP VIIRS data courtesy Chris Elvidge, NOAA NGDC",
+      "rights": "Item credits and NASA media policy checked; preserve complete item credit, including NASA/NOAA/DoD partnership",
+      "status": "Selected item;5760x2880 source listed, not acquired",
+      "acquire": "Resize flat map to4096x2048; mask city-light contribution to night hemisphere; this is historical composite imagery, not live data."
+    },
+    {
+      "id": "satellite",
+      "target": "gui/static/assets/satellite/orbitmind.glb",
+      "source": "Original project-authored asset planned",
+      "creator": "OrbitMind project; authorship to be recorded",
+      "rights": "Project-created geometry/materials; no external marks or borrowed textures",
+      "status": "To author in asset phase",
+      "acquire": "Metal bus, gold insulation, two blue cell arrays, dish and sensor;≤50k triangles,≤4MB GLB. Author offline, no Blender runtime dependency."
+    },
+    {
+      "id": "effects",
+      "target": "gui/static/scene/earth.js and effects.js",
+      "source": "Original shader/geometry work planned",
+      "creator": "Person 4 — GUI Integration",
+      "rights": "Original project code",
+      "status": "To implement after approval",
+      "acquire": "Thin atmosphere Fresnel, seeded star points, low-alpha noise nebula, action beams; avoid image-based app backgrounds."
+    },
+    {
+      "id": "icons",
+      "target": "gui/static/assets/icons.svg",
+      "source": "Original consistent inline SVG symbol set planned",
+      "creator": "Person 4 — GUI Integration",
+      "rights": "Original project paths, no third-party icons required",
+      "status": "To draw after approval",
+      "acquire": "16/20px line icons,1.5px stroke, fixed viewBox; text labels for important controls."
+    },
+    {
+      "id": "font-ui",
+      "target": "gui/static/assets/fonts/inter.woff2",
+      "source": "https://raw.githubusercontent.com/rsms/inter/master/LICENSE.txt",
+      "creator": "The Inter Project Authors",
+      "rights": "SIL Open Font License1.1 verified; retain copyright and OFL",
+      "status": "License verified; binary/version pending",
+      "acquire": "Self-host unmodified Latin WOFF2 from official release; avoid Google Fonts runtime calls."
+    },
+    {
+      "id": "font-data",
+      "target": "gui/static/assets/fonts/jetbrains-mono.woff2",
+      "source": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/master/OFL.txt",
+      "creator": "The JetBrains Mono Project Authors",
+      "rights": "SIL Open Font License1.1 verified; retain copyright and OFL",
+      "status": "License verified; binary/version pending",
+      "acquire": "Self-host unmodified WOFF2, tabular numeric settings; system monospace fallback."
+    },
+    {
+      "id": "three",
+      "target": "gui/static/vendor/three/",
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/dev/LICENSE",
+      "creator": "three.js authors",
+      "rights": "MIT verified; retain license",
+      "status": "License verified; compatible release pin pending",
+      "acquire": "Vendor one release plus matching OrbitControls/GLTFLoader and required dependencies; test all imports offline."
+    },
+    {
+      "id": "charts",
+      "target": "gui/static/vendor/chart/",
+      "source": "https://raw.githubusercontent.com/chartjs/Chart.js/master/LICENSE.md",
+      "creator": "Chart.js contributors",
+      "rights": "MIT verified; retain license",
+      "status": "License verified; release pin pending",
+      "acquire": "Vendor compact production browser bundle; load only analytical pages; no chart framework wrapper."
+    }
+  ]
+}

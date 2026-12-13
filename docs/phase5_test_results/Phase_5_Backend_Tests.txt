@@ -1,0 +1,87 @@
+C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\phase3-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_all_scenarios_and_custom_validation (test_backend.BackendTests.test_all_scenarios_and_custom_validation) ... ok
+test_bad_request_missing_session_delete (test_backend.BackendTests.test_bad_request_missing_session_delete) ... ok
+test_battery_failure (test_backend.BackendTests.test_battery_failure) ... ok
+test_concurrent_duplicate_and_stale_commands (test_backend.BackendTests.test_concurrent_duplicate_and_stale_commands) ... ok
+test_ensemble_matches_original_recommendations_and_rng (test_backend.BackendTests.test_ensemble_matches_original_recommendations_and_rng) ... ok
+test_four_independent_sessions (test_backend.BackendTests.test_four_independent_sessions) ... ok
+test_get_is_pure_and_models_frozen (test_backend.BackendTests.test_get_is_pure_and_models_frozen) ... ok
+test_intervention_keeps_clock_and_reward (test_backend.BackendTests.test_intervention_keeps_clock_and_reward) ... ok
+test_invalid_manual_action_keeps_environment_rules (test_backend.BackendTests.test_invalid_manual_action_keeps_environment_rules) ... ok
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+test_load_all_agents (test_backend.BackendTests.test_load_all_agents) ... ok
+test_majority_and_both_tie_rules (test_backend.BackendTests.test_majority_and_both_tie_rules) ... ok
+test_missing_and_corrupt_model (test_backend.BackendTests.test_missing_and_corrupt_model) ... ok
+test_saved_results_and_learning_curves (test_backend.BackendTests.test_saved_results_and_learning_curves) ... ok
+test_serialization_and_reset (test_backend.BackendTests.test_serialization_and_reset) ... ok
+test_step_matches_core_and_cached_decision (test_backend.BackendTests.test_step_matches_core_and_cached_decision) ... ok
+test_terminal_stops_and_replay_matches (test_backend.BackendTests.test_terminal_stops_and_replay_matches) ... ok
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.244s
+
+OK
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\q_learning_model.json
+SARSA Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\sarsa_model.json
+Q-Table loaded successfully: C:\Users\rodin\Documents\Codex\2026-12-10\do-not-build-a-generic-dashboard-8\work\project\OrbitMind-AI\models\expected_sarsa_person4_model.json

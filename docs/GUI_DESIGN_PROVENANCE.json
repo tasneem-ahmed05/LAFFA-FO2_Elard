@@ -1,0 +1,19 @@
+{
+  "marker": "Person 4 — GUI Integration",
+  "phase": 2,
+  "status": "Design only; approval pending",
+  "tool": "Built-in image_gen",
+  "prompt": "Use case: ui-mockup. Create one high-fidelity 16:10 desktop application concept for OrbitMind AI, based primarily on the supplied OrbitMind custom mockup. Reference image is composition/style guidance only; produce a NEW polished premium aerospace interface, not a screenshot recreation. Flat front-on screen, no monitor frame, no room, no people. Ultra-realistic Earth with continents oceans fine clouds thin blue atmosphere and partly dark hemisphere, sophisticated metallic Earth-observation satellite with two rectangular cobalt solar arrays. Main globe scene occupies left 64% of available main content, right slim transparent navy HUD 30%. Earth disc dominates the scene height. Restrained cyan and white on almost-black navy, hairline panel rules, crisp readable technical typography, subtle sparse stars. One slim two-row header: OrbitMind AI; Mission Control active; Single Agent; All in One; Training Lab; Performance; Mission Replay. Second row: Controller Ensemble, Scenario Normal, Seed 20000, SIMULATION PAUSED. Six orbit labels S1 S2 S3 S4 S5 S6 around globe with S1 highlighted, ground station marker labeled Illustrative station. Right HUD headings MISSION STATUS, ENVIRONMENT, AGENT DECISIONS, ENSEMBLE. Values: Battery 6 / 6; Storage 0 / 1; Tick 0 / 24; Sector S1 / 6; Last reward --; Total reward 0.0. Environment Clear, Sunlight, No ground contact. Decision rows Q-Learning CAPTURE; SARSA IDLE; Expected SARSA CAPTURE. Ensemble CAPTURE, 2 / 3 votes. Bottom slim control strip Play, Pause, Next Step, Reset, Speed 1x, progress 0 / 24, six-sector timeline. Very small DESIGN CONCEPT — SAMPLE STATE label. No charts, giant cards, fake altitude, real-time clock, nor other fabricated telemetry. No Edit/share/OS overlay. Keep visual proportions faithful to reference while refining typography and spacing. This image is design documentation only and will never be used as a flattened app background.",
+  "primary_reference": "codex-clipboard-af689440-da39-4746-9cf4-3af81726fc59.png — custom OrbitMind Mission Control mockup",
+  "supporting_references": [
+    "23c4f17a: HUD density and globe",
+    "3653e8b8: orbital visualization",
+    "ca6e970a: Earth lighting and composition",
+    "58b72a88: cinematic space atmosphere",
+    "031242: subtle cyan holographic depth",
+    "031231: satellite material and telemetry legibility",
+    "031219: aerospace branding and satellite realism",
+    "024002: repeated Earth and HUD composition"
+  ],
+  "limitations": "Generated sample values and satellite position are illustrative. Use measured wireframe and actual simulator contracts. No reference or generated image is a runtime background."
+}

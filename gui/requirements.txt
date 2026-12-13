@@ -1,0 +1,3 @@
+# Person 4 — GUI Integration (tested on Python3.12)
+fastapi==0.166.0
+uvicorn==0.56.0

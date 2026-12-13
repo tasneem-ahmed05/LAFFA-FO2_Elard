@@ -1,0 +1,47 @@
+{
+  "checks": [
+    "Single Agent reuses the one existing scene",
+    "All four real agent action effects captured; displayed resources/rewards match responses",
+    "All four speed options are operational",
+    "Pause stops further logical progression after a committed step",
+    "Reset returns deterministic initial tick",
+    "All five actual controllers switch explicitly and execute one transition",
+    "All five primary scenario presets apply through fresh sessions",
+    "All custom resource/probability fields reach actual Config unchanged",
+    "Changing an active controller pauses and preserves explicit reset requirement",
+    "Custom seed/config and terminal battery failure stop playback",
+    "Horizon completion automatically stops the scheduler",
+    "Reset during animation cancels stale visuals and cannot restore an old state",
+    "Delayed obsolete network response is ignored after reset"
+  ],
+  "captured": {
+    "IDLE": {
+      "tick": 1,
+      "reward": -0.1,
+      "action": "IDLE",
+      "source": "policy"
+    },
+    "RECHARGE": {
+      "tick": 2,
+      "reward": -0.1,
+      "action": "RECHARGE",
+      "source": "policy"
+    },
+    "CAPTURE": {
+      "tick": 3,
+      "reward": -0.1,
+      "action": "CAPTURE",
+      "source": "policy"
+    },
+    "TRANSMIT": {
+      "tick": 6,
+      "reward": 9.9,
+      "action": "TRANSMIT",
+      "source": "policy"
+    }
+  },
+  "errors": [],
+  "external": [],
+  "remainingDisabledPages": 4,
+  "canvasCount": 1
+}
