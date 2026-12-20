@@ -496,7 +496,7 @@ It does not continuously listen or use browser speech recognition.
 
 ### B2–B5 · Bonus Lab on the main menu
 
-Choose a comparison and seed, then Run comparison. Expand Decision log for a
+Choose a comparison and seed, then press شغّل المقارنة. Expand Decision log for a
 step-by-step example. The lab uses SatelliteEnv with fresh in-memory Q-tables,
 leaving saved mission policies unchanged. Repeated identical requests may use
 cached results. Each trained policy receives 200 missions, then 50 paired

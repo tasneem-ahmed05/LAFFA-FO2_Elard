@@ -131,6 +131,7 @@ def episode(mode, policies, seed, training, level=2, report=False):
 @lru_cache(maxsize=8)
 def experiment(kind, seed):
     rows = []
+    runs = []
     pairs = {
         "crew": ("crew", "random"),
         "hierarchy": ("hierarchy", "flat"),
@@ -175,6 +176,7 @@ def experiment(kind, seed):
                         level = min(5, level + 1)
                     elif avg < 0 or rate < 0.3:
                         level = max(0, level - 1)
+        runs.append(results)
         rows.append(
             dict(
                 mode=label,
@@ -183,7 +185,29 @@ def experiment(kind, seed):
                 reward=round(mean(r[0] for r in results), 2),
                 success=round(100 * mean(r[1] for r in results), 1),
                 agents=[round(mean(r[2][i] for r in results), 2) for i in range(2)],
-                trace=results[10 if kind == "online" else 0][3],
             )
+        )
+    # Prefer the first different score, regardless of which arm scores higher.
+    start = 10 if kind == "online" else 0
+    example = start
+    difference = None
+    indices = sorted(
+        range(start, TEST),
+        key=lambda i: round(runs[0][i][0], 2) == round(runs[1][i][0], 2),
+    )
+    for i in indices:
+        left, right = (run[i][3] for run in runs)
+        difference = next((a[0] for a, b in zip(left, right) if a[2] != b[2]), None)
+        if difference is not None:
+            example = i
+            break
+    for row, run in zip(rows, runs):
+        reward, success, _, trace = run[example]
+        row.update(
+            trace=trace,
+            mission=example + 1,
+            difference=difference,
+            example_reward=round(reward, 2),
+            example_success=success,
         )
     return rows

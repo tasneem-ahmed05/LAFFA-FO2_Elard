@@ -1,78 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LAFFA · Bonus Lab</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;background:radial-gradient(ellipse at top right,#183753,transparent 65%),#060f1b;color:#ecf4ff;font:16px/1.55 system-ui}
-a,small,summary{color:#87e7d6}a{text-decoration:none}header,form{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font:normal clamp(40px,7vw,76px) Georgia;margin:30px 0 10px}h2{text-transform:capitalize;margin:4px 0}p{color:#bacce1}
-button,input,select,article,aside{border:1px solid #36516a;border-radius:12px;background:#102035;color:inherit;font:inherit;padding:12px}
-article,aside{padding:20px;margin:18px 0;overflow:auto}button{cursor:pointer;background:#87e7d6;color:#061622;font-weight:bold}button:disabled{opacity:.6}
-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr));gap:16px}
-table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{padding:7px;border-bottom:1px solid #263d55}
-strong{font-size:28px;color:#87e7d6}summary{cursor:pointer;margin:16px 0}svg{width:100%;height:80px}
-</style>
-<header><a href="/">← LAFFA / Mission control</a><a href="/static/challenge.html">AI Challenge ↗</a></header>
-<h1>Bonus Lab</h1>
-<aside><b>B1 · Voice control</b> &nbsp; <a href="/">Launch Mission</a> → Voice → record three examples each of Start, Stop and Reset. Choose Speak command before each instruction. Stop pauses playback.</aside>
+<link rel="stylesheet" href="/static/bonus.css">
+<header dir="ltr"><a href="/">← LAFFA / Mission control</a><a href="/static/challenge.html">AI Challenge ↗</a></header>
+<main>
 <form>
-<select aria-label="Experiment" id="kind">
+<label>التجربة
+<select id="kind" dir="ltr">
 <option value="crew">B2 · Multi-agent</option>
-<option value="online">B3 · Online learning</option>
+<option value="online" selected>B3 · Online learning</option>
 <option value="adaptive">B4 · Adaptive environment</option>
 <option value="hierarchy">B5 · Hierarchical RL</option>
-</select>
-<label>Seed <input type="number" id="seed" min="0" max="9999" value="42" required></label>
-<button>Run comparison</button>
+</select></label>
+<label>رقم التجربة (Seed)
+<input type="number" id="seed" min="0" max="9999" value="42" required></label>
+<button>شغّل المقارنة</button>
 </form>
-<p id="description"></p>
-<small id="status" role="status"></small>
-<section></section>
-<script type="module">
-const descriptions={
-crew:"Payload and Power independently learn to share one satellite. Power wins conflicts at battery ≤ 2. Both receive mission reward and a conflict penalty. Payload earns a capture bonus and Power earns a low-battery recharge bonus. Compare with random valid actions.",
-hierarchy:"A manager chooses Science or Energy for up to three ticks. A worker learns primitive actions for each goal. Flat Q-learning chooses actions directly. Both receive the same mission score for evaluation.",
-online:"After 10 test missions, clouds rise from 20% to 50% and outage probability from 10% to 25%. Both act greedily. Only the online policy continues updating its Q-values.",
-adaptive:"Every ten missions, raise difficulty if mean reward ≥ 20 and success ≥ 50%. Lower it if mean reward < 0 or success < 30%. Each level adds 10 percentage points of cloud probability and 5 of outage probability. Fixed stays at level 2."
-};
-const get=id=>document.getElementById(id);
-const form=document.querySelector("form"), output=document.querySelector("section");
-function reset(){
-    output.replaceChildren();
-    get("description").textContent=descriptions[get("kind").value];
-    get("status").textContent="200 training missions per learned policy · 50 paired test missions";
-}
-form.oninput=reset;
-reset();
-function table(headers,rows){
-    return '<table><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>';
-}
-function card(r){
-    const a=document.createElement("article");
-    const points=r.curve.map((y,i)=>[i*40+5,75-70*(y-Math.min(...r.curve))/(Math.max(...r.curve)-Math.min(...r.curve)||1)]);
-    a.innerHTML=`<h2>${r.mode}</h2>
-    <strong>${r.reward}</strong> avg reward &nbsp; <strong>${r.success}%</strong> success
-    ${r.mode==="crew"?"<p>Mean shaped returns · Payload "+r.agents[0]+" / Power "+r.agents[1]+"</p>":""}
-    ${points.length?`<p>Training reward · 25 missions per point</p><svg viewBox="0 0 290 80"><polyline fill="none" stroke="#87e7d6" stroke-width="2" points="${points.join(" ")}"/></svg><small>${r.curve.join(" · ")}</small>`:"<p>Random baseline · no training</p>"}
-    <p>Test results · 10 missions per row</p>
-    ${table(["Through","Level","Reward","Win %"],r.windows)}
-    <details><summary>Decision log · test mission ${get("kind").value==="online"?11:1}</summary>
-    ${table(["Tick",r.mode==="crew"?"Payload / Power":"Decision","Action","Battery","Reward"],r.trace)}</details>`;
-    output.append(a);
-}
-form.onsubmit=async e=>{
-    e.preventDefault();
-    reset();
-    get("status").textContent="Running paired missions…";
-    for(const el of form.elements) el.disabled=true;
-    try{
-        const response=await fetch("/api/bonus/experiment?kind="+get("kind").value+"&seed="+get("seed").value);
-        if(!response.ok) throw Error("Experiment failed. Check the local server.");
-        (await response.json()).forEach(card);
-        get("status").textContent="Test seeds "+(+get("seed").value+200)+"–"+(+get("seed").value+249)+" · 50 missions per policy";
-    }catch(err){get("status").textContent=err.message}
-    finally{for(const el of form.elements) el.disabled=false}
-};
-</script>
+<small>نفس الرقم يكرّر نفس الظروف. غيّره لتجربة مهمات مختلفة.</small>
+<h1 id="question"></h1>
+<p id="intro"></p>
+<div id="status" role="status"></div>
+<section id="results"></section>
+<details><summary>🎙 B1 · التحكم بالصوت</summary>
+<a href="/">Launch Mission</a> ← ابدأ المهمة وافتح Voice. سجّل كل كلمة ثلاث مرات، ثم اضغط Speak command قبل كل أمر. Start للتشغيل، Stop للإيقاف المؤقت، وReset لإعادة المهمة.</details>
+</main>
+<script type="module" src="/static/bonus.js"></script>
 </html>
