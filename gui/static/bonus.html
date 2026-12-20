@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LAFFA · Bonus Lab</title>
@@ -7,24 +7,24 @@
 <header dir="ltr"><a href="/">← LAFFA / Mission control</a><a href="/static/challenge.html">AI Challenge ↗</a></header>
 <main>
 <form>
-<label>التجربة
+<label>Experiment
 <select id="kind" dir="ltr">
 <option value="crew">B2 · Multi-agent</option>
 <option value="online" selected>B3 · Online learning</option>
 <option value="adaptive">B4 · Adaptive environment</option>
 <option value="hierarchy">B5 · Hierarchical RL</option>
 </select></label>
-<label>رقم التجربة (Seed)
+<label>Seed
 <input type="number" id="seed" min="0" max="9999" value="42" required></label>
-<button>شغّل المقارنة</button>
+<button>Run comparison</button>
 </form>
-<small>نفس الرقم يكرّر نفس الظروف. غيّره لتجربة مهمات مختلفة.</small>
+<small>Reuse a seed to repeat the same conditions. Change it to try different missions.</small>
 <h1 id="question"></h1>
 <p id="intro"></p>
 <div id="status" role="status"></div>
 <section id="results"></section>
-<details><summary>🎙 B1 · التحكم بالصوت</summary>
-<a href="/">Launch Mission</a> ← ابدأ المهمة وافتح Voice. سجّل كل كلمة ثلاث مرات، ثم اضغط Speak command قبل كل أمر. Start للتشغيل، Stop للإيقاف المؤقت، وReset لإعادة المهمة.</details>
+<details><summary>🎙 B1 · Voice control</summary>
+<a href="/">Launch Mission</a> → Start a mission and open Voice. Record each word three times, then select Speak command before giving a command. Start plays, Stop pauses, and Reset restarts the mission.</details>
 </main>
 <script type="module" src="/static/bonus.js"></script>
 </html>
