@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAFFA | AI Challenge</title>
+    <link rel="stylesheet" href="/static/styles/challenge.css">
+</head>
+
+<body>
+
+    <header class="challenge-header">
+        <div class="brand">◌ LAFFA <span>AI Challenge</span></div>
+
+        <nav>
+            <a href="/">Home</a>
+            <button class="active">AI Challenge</button>
+            <button id="compare-agents">Compare Agents</button>
+        </nav>
+    </header>
+
+    <main class="game-layout">
+
+        <aside class="control-panel">
+
+            <div class="robot-companion">
+
+                <div class="robot">
+                    <img
+                        id="robot-image"
+                        src="/static/assets/robot/neutral.png"
+                        alt="LAFFA Mission Companion"
+                        class="robot-image"
+                    >
+                </div>
+
+                <div class="robot-message" id="robot-message">
+                    <strong>Welcome, Mission Commander.</strong>
+                    <p>Choose your agent, introduce challenges,
+                        and discover how intelligence adapts in space.</p>
+                </div>
+
+            </div>
+
+            <section class="settings">
+                <h2>Controller</h2>
+
+                <div class="agent-grid">
+                    <button data-agent="q_learning">Q-Learning</button>
+                    <button data-agent="sarsa">SARSA</button>
+                    <button data-agent="expected_sarsa">Expected SARSA</button>
+                    <button data-agent="ensemble" class="selected">Ensemble</button>
+                </div>
+
+                <h2>Scenario</h2>
+
+                <select id="challenge-scenario">
+                    <option value="normal">Normal</option>
+                    <option value="low_battery">Low Battery</option>
+                    <option value="cloudy">Cloudy</option>
+                    <option value="outage">Outage</option>
+                    <option value="stress">Stress</option>
+                    <option value="clear">Clear</option>
+                    <option value="emergency">Emergency</option>
+                </select>
+
+                <h2>Experiment Mode</h2>
+
+                <select id="experiment-mode">
+                    <option value="standard">Standard Mission</option>
+                    <option value="adaptive">Adaptive Environment</option>
+                    <option value="online">Online Learning</option>
+                </select>
+
+                <h2>Challenge the Agent</h2>
+
+                <button id="trigger-outage" disabled>
+                    Trigger Communication Outage
+                </button>
+
+                <button id="add-emergency" disabled>
+                    Add Emergency Mission
+                </button>
+
+                <button id="start-experiment" class="gold-button">
+                    ▶ Start Experiment
+                </button>
+            </section>
+
+        </aside>
+
+        <section class="mission-area">
+
+            <div class="telemetry-bar">
+                <div>
+                    <small>Step</small>
+                    <strong id="game-step">—</strong>
+                </div>
+
+                <div>
+                    <small>Battery</small>
+                    <strong id="game-battery">—</strong>
+                </div>
+
+                <div>
+                    <small>Storage</small>
+                    <strong id="game-storage">—</strong>
+                </div>
+
+                <div>
+                    <small>Total Reward</small>
+                    <strong id="game-reward">—</strong>
+                </div>
+
+                <div>
+                    <small>Delivered</small>
+                    <strong id="game-delivered">—</strong>
+                </div>
+            </div>
+
+            <div class="orbit-map" id="orbit-map">
+
+                <div class="orbit-heading">
+                    <span>ORBIT MAP</span>
+                    <strong id="current-sector">Awaiting experiment</strong>
+                </div>
+
+                <div class="earth"></div>
+                <div class="orbit-path"></div>
+
+                <div class="sector sector-1">1</div>
+                <div class="sector sector-2">2</div>
+                <div class="sector sector-3">3</div>
+                <div class="sector sector-4">4</div>
+                <div class="sector sector-5">5</div>
+                <div class="sector sector-6">6</div>
+
+                <!-- Satellite -->
+
+                <div id="satellite" class="satellite" hidden>
+                    <img
+                        src="/static/assets/space/satellite.png"
+                        alt="LAFFA Satellite"
+                        class="satellite-image"
+                    >
+                </div>
+
+                <!-- Ground Station -->
+
+                <div class="ground-station" id="ground-station">
+                    <img
+                        src="/static/assets/space/ground-station.png"
+                        alt="Illustrative ground station"
+                    >
+                    <span>GROUND STATION</span>
+                </div>
+
+            </div>
+
+            <div class="mission-information">
+
+                <section class="decision-panel">
+                    <h2>Agent Decision</h2>
+
+                    <strong id="agent-action">
+                        Awaiting experiment
+                    </strong>
+
+                    <p id="action-outcome">
+                        Start an experiment to observe your agent.
+                    </p>
+
+                    <span>
+                        Reward:
+                        <strong id="immediate-reward">—</strong>
+                    </span>
+                </section>
+
+                <section class="progress-panel">
+                    <h2>Mission Progress</h2>
+
+                    <progress
+                        id="game-progress"
+                        value="0"
+                        max="24">
+                    </progress>
+
+                    <p id="mission-status">No active mission</p>
+                    <p id="environment-status">—</p>
+                </section>
+
+            </div>
+
+            <!-- Playback Controls -->
+
+            <section class="playback-controls">
+                <button id="game-play" disabled>▶ Play</button>
+                <button id="game-pause" disabled>Ⅱ Pause</button>
+                <button id="game-next" disabled>Next Step</button>
+                <button id="game-restart" disabled>Restart</button>
+            </section>
+            
+<!-- Online Learning Panel -->
+
+<section class="learning-panel" id="learning-panel" hidden>
+
+    <div class="learning-heading">
+        <h2>Online Learning</h2>
+        <span class="learning-badge">LIVE LEARNING</span>
+    </div>
+
+    <p class="learning-description">
+        Observe how the agent updates its Q-values
+        using real environment feedback.
+    </p>
+
+    <div class="learning-grid">
+
+        <div class="learning-metric">
+            <small>Learning Updates</small>
+            <strong id="learning-updates">0</strong>
+        </div>
+
+        <div class="learning-metric">
+            <small>Epsilon</small>
+            <strong id="learning-epsilon">—</strong>
+        </div>
+
+        <div class="learning-metric">
+            <small>Initial Q-Table States</small>
+            <strong id="learning-initial-states">—</strong>
+        </div>
+
+        <div class="learning-metric">
+            <small>Current Q-Table States</small>
+            <strong id="learning-current-states">—</strong>
+        </div>
+
+        <div class="learning-metric">
+            <small>Previous Q-Value</small>
+            <strong id="learning-old-q">—</strong>
+        </div>
+
+        <div class="learning-metric">
+            <small>Updated Q-Value</small>
+            <strong id="learning-new-q">—</strong>
+        </div>
+
+        <div class="learning-metric">
+            <small>Q-Value Change</small>
+            <strong id="learning-delta">—</strong>
+        </div>
+
+        <div class="learning-metric">
+            <small>Latest Reward</small>
+            <strong id="learning-reward">—</strong>
+        </div>
+
+    </div>
+
+    <p class="learning-protection">
+        ✓ Original model protected · Session-local learning
+    </p>
+
+</section>
+
+            <!-- Decision History -->
+
+            <section class="decision-history" id="decision-history" hidden>
+
+                <h2>Decision History</h2>
+
+                <div id="history-list"></div>
+
+            </section>
+
+            <p id="game-error" role="alert"></p>
+
+        </section>
+
+    </main>
+
+    <!-- =================================
+         EXPERIMENT RESULTS
+         ================================= -->
+
+    <section
+        id="experiment-results"
+        class="experiment-results"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="experiment-result-title"
+        hidden
+    >
+
+        <div class="results-window">
+
+            <button
+                id="close-experiment-results"
+                class="results-close"
+                aria-label="Close experiment results"
+            >
+                ×
+            </button>
+
+            <div class="results-brand">
+                ◌ L A F F A
+            </div>
+
+            <div class="results-heading">
+
+                <img
+                    id="result-robot"
+                    src="/static/assets/robot/neutral.png"
+                    alt="Mission companion"
+                >
+
+                <div>
+                    <p class="results-eyebrow">
+                        EXPERIMENT COMPLETE
+                    </p>
+
+                    <h1 id="experiment-result-title">
+                        Mission Debrief
+                    </h1>
+
+                    <p id="experiment-result-description">
+                        Review your agent's performance.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Actual Experiment Metrics -->
+
+            <div class="experiment-results-grid">
+
+                <div class="result-metric">
+                    <small>Controller</small>
+                    <strong id="exp-result-controller">—</strong>
+                </div>
+
+                <div class="result-metric">
+                    <small>Scenario</small>
+                    <strong id="exp-result-scenario">—</strong>
+                </div>
+
+                <div class="result-metric">
+                    <small>Experiment Mode</small>
+                    <strong id="exp-result-mode">—</strong>
+                </div>
+
+                <div class="result-metric">
+                    <small>Total Reward</small>
+                    <strong id="exp-result-reward">—</strong>
+                </div>
+
+                <div class="result-metric">
+                    <small>Steps Completed</small>
+                    <strong id="exp-result-steps">—</strong>
+                </div>
+
+                <div class="result-metric">
+                    <small>Delivered Missions</small>
+                    <strong id="exp-result-delivered">—</strong>
+                </div>
+
+                <div class="result-metric">
+                    <small>Missed Missions</small>
+                    <strong id="exp-result-missed">—</strong>
+                </div>
+
+                <div class="result-metric">
+                    <small>Weighted Completion</small>
+                    <strong id="exp-result-weighted">—</strong>
+                </div>
+
+                <div class="result-metric">
+                    <small>Remaining Battery</small>
+                    <strong id="exp-result-battery">—</strong>
+                </div>
+
+            </div>
+
+            <!-- Mission Outcome -->
+
+            <div class="experiment-outcome">
+
+                <div>
+                    <small>Mission Result</small>
+                    <strong id="exp-result-status">—</strong>
+                </div>
+
+                <div>
+                    <small>Termination Reason</small>
+                    <strong id="exp-result-termination">—</strong>
+                </div>
+
+            </div>
+
+            <!-- Results Actions -->
+
+            <div class="experiment-result-actions">
+
+                <button
+                    id="try-another-challenge"
+                    class="gold-button"
+                >
+                    ↻ Try Another Challenge
+                </button>
+
+                <button id="results-compare-agents">
+                    Compare Agents →
+                </button>
+
+                <a href="/" class="results-home">
+                    Return Home
+                </a>
+
+            </div>
+
+            <p class="results-footnote">
+                Real trained policies · Actual environment results
+            </p>
+
+        </div>
+
+    </section>
+
+    <script type="module" src="/static/challenge.js"></script>
+
+</body>
+</html>

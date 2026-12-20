@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAFFA | Compare Agents</title>
+    <link rel="stylesheet" href="/static/styles/compare.css">
+</head>
+
+<body>
+
+    <header class="compare-header">
+        <div class="brand">
+            ◌ LAFFA
+            <span>COMPARE AGENTS</span>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/static/challenge.html">AI Challenge</a>
+            <a class="active" href="/static/compare.html">
+                Compare Agents
+            </a>
+        </nav>
+    </header>
+
+    <main class="compare-container">
+
+        <section class="comparison-heading">
+
+            <div>
+                <p class="eyebrow">INTELLIGENCE / PERFORMANCE</p>
+                <h1>Compare Agents</h1>
+                <p class="subtitle">
+                    See how each controller performs under
+                    the same mission conditions.
+                </p>
+            </div>
+
+            <div class="comparison-controls">
+
+                <label for="compare-scenario">Scenario</label>
+
+                <select id="compare-scenario">
+                    <option value="normal">Normal</option>
+                    <option value="stress">Stress</option>
+                </select>
+
+                <button id="run-comparison" class="gold-button">
+                    Run Comparison ↗
+                </button>
+
+            </div>
+
+        </section>
+
+        <div class="comparison-message" id="comparison-message"
+             role="status" aria-live="polite">
+            Select a scenario and run a comparison.
+        </div>
+
+        <div class="comparison-progress" id="comparison-progress" hidden>
+            <progress id="compare-progress-bar" value="0" max="4"></progress>
+            <span id="compare-progress-text">Preparing experiments...</span>
+        </div>
+
+        <!-- Controller Cards -->
+
+        <section class="agents-grid" id="agents-grid">
+
+            <article class="agent-card" data-controller="q_learning">
+                <span class="winner-label" hidden>BEST PERFORMANCE</span>
+                <h2>Q-Learning</h2>
+
+                <dl>
+                    <div><dt>Latest Decision</dt><dd data-field="action">—</dd></div>
+                    <div><dt>Total Reward</dt><dd data-field="reward">—</dd></div>
+                    <div><dt>Delivered Missions</dt><dd data-field="delivered">—</dd></div>
+                    <div><dt>Missed Missions</dt><dd data-field="missed">—</dd></div>
+                    <div><dt>Battery Left</dt><dd data-field="battery">—</dd></div>
+                    <div><dt>Weighted Completion</dt><dd data-field="completion">—</dd></div>
+                </dl>
+
+                <footer>
+                    <span>Final Result</span>
+                    <strong data-field="status">Ready</strong>
+                </footer>
+            </article>
+
+            <article class="agent-card" data-controller="sarsa">
+                <span class="winner-label" hidden>BEST PERFORMANCE</span>
+                <h2>SARSA</h2>
+
+                <dl>
+                    <div><dt>Latest Decision</dt><dd data-field="action">—</dd></div>
+                    <div><dt>Total Reward</dt><dd data-field="reward">—</dd></div>
+                    <div><dt>Delivered Missions</dt><dd data-field="delivered">—</dd></div>
+                    <div><dt>Missed Missions</dt><dd data-field="missed">—</dd></div>
+                    <div><dt>Battery Left</dt><dd data-field="battery">—</dd></div>
+                    <div><dt>Weighted Completion</dt><dd data-field="completion">—</dd></div>
+                </dl>
+
+                <footer>
+                    <span>Final Result</span>
+                    <strong data-field="status">Ready</strong>
+                </footer>
+            </article>
+
+            <article class="agent-card" data-controller="expected_sarsa">
+                <span class="winner-label" hidden>BEST PERFORMANCE</span>
+                <h2>Expected SARSA</h2>
+
+                <dl>
+                    <div><dt>Latest Decision</dt><dd data-field="action">—</dd></div>
+                    <div><dt>Total Reward</dt><dd data-field="reward">—</dd></div>
+                    <div><dt>Delivered Missions</dt><dd data-field="delivered">—</dd></div>
+                    <div><dt>Missed Missions</dt><dd data-field="missed">—</dd></div>
+                    <div><dt>Battery Left</dt><dd data-field="battery">—</dd></div>
+                    <div><dt>Weighted Completion</dt><dd data-field="completion">—</dd></div>
+                </dl>
+
+                <footer>
+                    <span>Final Result</span>
+                    <strong data-field="status">Ready</strong>
+                </footer>
+            </article>
+
+            <article class="agent-card" data-controller="ensemble">
+                <span class="winner-label" hidden>BEST PERFORMANCE</span>
+                <h2>Ensemble</h2>
+
+                <dl>
+                    <div><dt>Latest Decision</dt><dd data-field="action">—</dd></div>
+                    <div><dt>Total Reward</dt><dd data-field="reward">—</dd></div>
+                    <div><dt>Delivered Missions</dt><dd data-field="delivered">—</dd></div>
+                    <div><dt>Missed Missions</dt><dd data-field="missed">—</dd></div>
+                    <div><dt>Battery Left</dt><dd data-field="battery">—</dd></div>
+                    <div><dt>Weighted Completion</dt><dd data-field="completion">—</dd></div>
+                </dl>
+
+                <footer>
+                    <span>Final Result</span>
+                    <strong data-field="status">Ready</strong>
+                </footer>
+            </article>
+
+        </section>
+
+        <!-- Live Comparison Charts -->
+
+        <section class="analytics-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">LIVE EXPERIMENT ANALYSIS</p>
+                <h2>Performance Overview</h2>
+                <p>Results from the current comparison run.</p>
+            </div>
+
+            <div class="analytics-grid">
+
+                <article class="chart-panel">
+                    <h3>Cumulative Reward</h3>
+
+                    <canvas id="reward-chart" width="800" height="320"
+                            aria-label="Cumulative reward comparison">
+                    </canvas>
+
+                    <div id="reward-legend"></div>
+                </article>
+
+                <article class="chart-panel">
+                    <h3>Weighted Mission Completion</h3>
+
+                    <div id="completion-chart" class="bar-chart">
+                        Run a comparison to view results.
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="table-panel">
+
+                <h3>Comparison Summary</h3>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Controller</th>
+                                <th>Total Reward</th>
+                                <th>Delivered</th>
+                                <th>Completion</th>
+                                <th>Battery</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="comparison-table">
+                            <tr>
+                                <td colspan="6">Awaiting comparison.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Saved Academic Results -->
+
+        <section class="academic-section">
+
+            <p class="eyebrow">RESEARCH / EVALUATION</p>
+
+            <h2>Training &amp; Evaluation</h2>
+
+            <p>
+                Explore the original training curves,
+                evaluation results and hyperparameter tuning
+                experiments across controllers.
+            </p>
+
+            <div class="academic-controls">
+
+                <select id="academic-dataset" disabled>
+                    <option>Saved academic datasets</option>
+                </select>
+
+                <button id="load-academic-results" disabled>
+                    View Full Results ↗
+                </button>
+
+            </div>
+
+            <div id="academic-results"></div>
+
+        </section>
+
+        <p id="compare-error" role="alert"></p>
+
+        <footer class="compare-footer">
+            LAFFA · Real trained policies · Actual environment results
+        </footer>
+
+    </main>
+
+    <script type="module" src="/static/compare.js"></script>
+
+</body>
+</html>

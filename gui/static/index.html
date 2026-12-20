@@ -5,7 +5,21 @@
 <header class="masthead overlay"><button id="brand" class="wordmark" aria-label="Return to main menu"><span class="orbit-symbol" aria-hidden="true">◌</span> LAFFA</button><span class="masthead-note" id="context-label">AUTONOMY / ABOVE EARTH</span><div class="utility"><button id="audio-toggle" aria-pressed="false">Sound off</button><label class="volume-label">Volume <input id="volume" type="range" min="0" max="100" value="55" aria-label="Audio volume"></label><button id="fullscreen">Fullscreen</button></div></header>
 <section id="main-menu" class="menu overlay" aria-labelledby="menu-title">
 <div class="home-identity"><svg class="home-orbit" viewBox="0 0 360 100" aria-hidden="true"><ellipse cx="180" cy="50" rx="148" ry="24" transform="rotate(-18 180 50)"/><circle cx="96" cy="65" r="3"/><circle cx="283" cy="24" r="4"/></svg><h1 id="menu-title">LAFFA</h1><p class="intro-copy">A little trip. A smarter orbit.</p></div>
-<nav class="home-navigation" aria-label="Main navigation"><button id="launch" class="home-launch"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m11 6 15 10-15 10Z"/></svg><span>Launch Mission</span></button><button id="ai-lab" disabled><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8m-6 0v9L6 26q-1 2 2 2h16q3 0 2-2l-8-13V4M10 20h12"/></svg><span>AI Lab<small>Coming Soon</small></span></button><button id="ai-insights" disabled><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V16m7 10V9m8 17V13m7 13V4M3 29h26"/></svg><span>AI Insights<small>Coming Soon</small></span></button></nav>
+<nav class="home-navigation" aria-label="Main navigation">
+    <button id="launch" class="home-launch">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="m11 6 15 10-15 10Z"/>
+        </svg>
+        <span>Launch Mission</span>
+    </button>
+
+    <button id="ai-lab" onclick="window.location.href='/static/challenge.html'">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M12 4h8m-6 0v9L6 26q-1 2 2 2h16q3 0 2-2l-8-13V4M10 20h12"/>
+        </svg>
+        <span>AI Challenge</span>
+    </button>
+</nav>
 </section><div id="menu-caption" hidden></div>
 <section id="explore-ui" class="explore-ui overlay" hidden><p class="eyebrow">EXPLORE / ORBIT PREVIEW</p><h2>A little perspective.</h2><p>Drag to orbit. Scroll to move closer.<br>Preview only — no simulation steps or AI decisions.</p><button id="explore-launch" class="primary">Prepare a mission ↗</button><button id="explore-back">Back to menu</button></section>
 <section id="intro-ui" class="intro-ui overlay" aria-label="Mission approach" hidden><p class="eyebrow">ESTABLISHING ORBIT</p><h2>Your mission begins here.</h2><p>Approaching the spacecraft · simulation held at step 0</p><button id="skip-intro">Skip approach →</button></section>

@@ -1,0 +1,1811 @@
+
+/* =========================
+   LAFFA - AI Challenge
+   ========================= */
+
+:root {
+    --background: #030710;
+    --panel: rgba(10, 22, 35, 0.88);
+    --gold: #e8c78e;
+    --gold-light: #ffe4b1;
+    --text: #edf1f7;
+    --muted: #9caebe;
+    --border: rgba(160, 190, 220, 0.18);
+    --green: #4ce0a1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 65% 45%, #102944 0%, transparent 45%),
+        radial-gradient(ellipse at 30% 0%, #251c35 0%, transparent 35%),
+        #030710;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, white, transparent),
+        radial-gradient(1px 1px at 90px 80px, #afc9ed, transparent),
+        radial-gradient(1.5px 1.5px at 150px 120px, white, transparent),
+        radial-gradient(1px 1px at 220px 60px, #e8c78e, transparent);
+    background-size: 260px 190px;
+    opacity: 0.5;
+}
+
+button,
+select {
+    font: inherit;
+    color: var(--text);
+    background: rgba(8, 18, 30, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: 0.2s ease;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: rgba(232, 199, 142, 0.09);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--gold);
+}
+
+/* Header */
+
+.challenge-header {
+    min-height: 76px;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(3, 8, 16, 0.65);
+}
+
+.brand {
+    font-size: 23px;
+    letter-spacing: 5px;
+    color: var(--gold-light);
+}
+
+.brand span {
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-left: 16px;
+    padding-left: 16px;
+    border-left: 1px solid var(--border);
+}
+
+.challenge-header nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.challenge-header .active {
+    color: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 16px rgba(232, 199, 142, 0.12);
+}
+
+/* Main layout */
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 22px;
+    max-width: 1700px;
+    margin: auto;
+    padding: 22px;
+}
+
+.control-panel,
+.telemetry-bar,
+.decision-panel,
+.progress-panel,
+.playback-controls {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+}
+
+.control-panel {
+    padding: 18px;
+    align-self: start;
+}
+
+h2 {
+    margin: 20px 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+/* Robot companion */
+
+.robot-companion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.robot {
+    width: 88px;
+    min-width: 88px;
+    position: relative;
+    animation: robot-float 4s ease-in-out infinite;
+}
+
+.robot-antenna {
+    width: 4px;
+    height: 15px;
+    background: #aabacb;
+    margin: auto;
+    position: relative;
+}
+
+.robot-antenna::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+}
+
+.robot-head {
+    position: relative;
+    height: 66px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #f1f3f7, #8296ad);
+    border: 2px solid #d9e1eb;
+    padding: 10px 8px;
+    box-shadow: 0 5px 18px #0008;
+}
+
+.robot-face {
+    height: 100%;
+    background: #020a17;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+}
+
+.robot-eye {
+    width: 11px;
+    height: 8px;
+    border: 3px solid #72caff;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    filter: drop-shadow(0 0 5px #72caff);
+}
+
+.robot-body {
+    width: 50px;
+    height: 39px;
+    margin: 4px auto 0;
+    border-radius: 12px 12px 20px 20px;
+    background: linear-gradient(135deg, #e8edf4, #64758c);
+    position: relative;
+}
+
+.robot-body::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    top: 10px;
+    left: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px #e8c78e88;
+}
+
+.robot-message {
+    flex: 1;
+    background: #101f30;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.robot-message strong {
+    color: var(--gold-light);
+}
+
+.robot-message p {
+    color: var(--muted);
+    margin: 6px 0 0;
+}
+
+@keyframes robot-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Experiment settings */
+
+.agent-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.agent-grid button {
+    font-size: 13px;
+    min-height: 48px;
+    padding: 10px;
+}
+
+.agent-grid .selected {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    background: rgba(232, 199, 142, 0.1);
+    box-shadow: inset 0 0 14px #e8c78e15;
+}
+
+.settings select {
+    width: 100%;
+}
+
+#trigger-outage,
+#add-emergency {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.gold-button {
+    width: 100%;
+    margin-top: 16px;
+    border: none;
+    background: linear-gradient(135deg, #ffe4b1, #d6a34e);
+    color: #16120b;
+    font-weight: 700;
+    border-radius: 30px;
+    padding: 15px;
+    box-shadow: 0 4px 24px #d6a34e22;
+}
+
+.gold-button:hover:not(:disabled) {
+    background: #ffe4b1;
+}
+
+/* Mission telemetry */
+
+.mission-area {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.telemetry-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 16px;
+}
+
+.telemetry-bar > div {
+    padding: 4px 14px;
+    border-right: 1px solid var(--border);
+}
+
+.telemetry-bar > div:last-child {
+    border-right: none;
+}
+
+.telemetry-bar small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 7px;
+}
+
+.telemetry-bar strong {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--gold-light);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Orbital gameplay */
+
+.orbit-map {
+    position: relative;
+    height: clamp(340px, 48vw, 520px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    isolation: isolate;
+    background: radial-gradient(
+        ellipse at center,
+        #153e65 0%,
+        #08172b 45%,
+        #030710 80%
+    );
+}
+
+.orbit-heading {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    z-index: 5;
+}
+
+.orbit-heading span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.orbit-heading strong {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.earth {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    width: min(36%, 270px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 30% 30%, #7da88b 0%, transparent 30%),
+        radial-gradient(ellipse at 60% 65%, #3b8569 0%, transparent 24%),
+        radial-gradient(ellipse at 45% 45%, #3b91d2, #12375f 65%, #020812);
+    box-shadow:
+        0 0 12px #78cfff,
+        0 0 45px #287ed366,
+        inset -35px -20px 55px #000c;
+}
+
+.orbit-path {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: 76%;
+    height: 66%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(180, 215, 255, 0.45);
+    border-radius: 50%;
+    box-shadow: 0 0 18px #4b8cc318;
+}
+
+.sector {
+    position: absolute;
+    z-index: 3;
+    width: 30px;
+    height: 30px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid #7899b4;
+    background: #0a1b2b;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+.sector.active {
+    background: var(--gold);
+    color: #101010;
+    border-color: var(--gold-light);
+    box-shadow: 0 0 20px #e8c78e88;
+}
+
+.sector-1 { left: 50%; top: 19%; }
+.sector-2 { left: 82.9%; top: 35.5%; }
+.sector-3 { left: 82.9%; top: 68.5%; }
+.sector-4 { left: 50%; top: 85%; }
+.sector-5 { left: 17.1%; top: 68.5%; }
+.sector-6 { left: 17.1%; top: 35.5%; }
+
+/* Satellite */
+
+.satellite {
+    position: absolute;
+    left: 50%;
+    top: 19%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    z-index: 4;
+    transition: left 0.7s ease, top 0.7s ease;
+    filter: drop-shadow(0 0 8px #9edaff66);
+}
+
+.solar-panel {
+    width: 43px;
+    height: 23px;
+    border: 2px solid #d1b575;
+    background-color: #12366a;
+    background-image:
+        linear-gradient(#7998ba55 1px, transparent 1px),
+        linear-gradient(90deg, #7998ba55 1px, transparent 1px);
+    background-size: 10px 10px;
+}
+
+.satellite-body {
+    width: 28px;
+    height: 30px;
+    background: linear-gradient(135deg, #f1d38d, #8c6a30);
+    border: 2px solid #dfcfa9;
+    border-radius: 4px;
+    position: relative;
+}
+
+.satellite-body::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    background: #082337;
+    border: 2px solid #70c6ee;
+    border-radius: 50%;
+}
+
+/* Decision and progress */
+
+.mission-information {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 16px;
+}
+
+.decision-panel,
+.progress-panel {
+    padding: 18px 22px;
+}
+
+.decision-panel h2,
+.progress-panel h2 {
+    margin-top: 0;
+}
+
+#agent-action {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+#action-outcome,
+#mission-status,
+#environment-status {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#immediate-reward {
+    color: var(--gold-light);
+}
+
+#game-progress {
+    width: 100%;
+    height: 10px;
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #17283a;
+}
+
+#game-progress::-webkit-progress-bar {
+    background: #17283a;
+}
+
+#game-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #ba914e, #ffe4b1);
+    border-radius: 10px;
+}
+
+#game-progress::-moz-progress-bar {
+    background: var(--gold);
+}
+
+/* Playback controls */
+
+.playback-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+}
+
+.playback-controls button {
+    min-width: 110px;
+    border-radius: 25px;
+}
+
+#game-error {
+    color: #ff9696;
+    font-size: 13px;
+    margin: 0;
+}
+
+#game-error:empty {
+    display: none;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1050px) {
+    .game-layout {
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .telemetry-bar > div {
+        padding: 4px 8px;
+    }
+
+    .telemetry-bar strong {
+        font-size: 18px;
+    }
+
+    .mission-information {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .challenge-header {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .challenge-header nav {
+        flex-wrap: wrap;
+    }
+
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .telemetry-bar {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .telemetry-bar > div {
+        border: none;
+    }
+
+    .orbit-map {
+        height: 360px;
+    }
+
+    .playback-controls button {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ======================================
+   LAFFA - Visual Enhancement
+   ====================================== */
+
+@font-face {
+    font-family: "Cormorant";
+    src: url("/static/assets/fonts/cormorant.ttf");
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("/static/assets/fonts/inter.woff2");
+}
+
+@font-face {
+    font-family: "Mission Mono";
+    src: url("/static/assets/fonts/mono.woff2");
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background:
+        radial-gradient(ellipse at 75% 35%, #11263d, transparent 45%),
+        radial-gradient(ellipse at 35% 0%, #281b36, transparent 35%),
+        #03060d;
+}
+
+/* Space atmosphere */
+
+body::before {
+    z-index: 0;
+    opacity: 0.65;
+    background-size: 173px 197px;
+}
+
+.challenge-header,
+.game-layout {
+    position: relative;
+    z-index: 1;
+}
+
+.challenge-header {
+    min-height: 64px;
+    padding: 10px 24px;
+}
+
+.brand {
+    font-family: "Cormorant", serif;
+    font-size: 30px;
+}
+
+.brand span {
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+}
+
+/* Refined panels */
+
+.control-panel,
+.telemetry-bar,
+.decision-panel,
+.progress-panel,
+.playback-controls {
+    background: linear-gradient(
+        145deg,
+        rgba(15, 29, 43, 0.94),
+        rgba(5, 12, 22, 0.92)
+    );
+    border-color: rgba(181, 197, 214, 0.19);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+.telemetry-bar strong {
+    font-family: "Mission Mono", monospace;
+}
+
+#agent-action {
+    font-family: "Cormorant", serif;
+    font-size: 30px;
+}
+
+/* Realistic Earth */
+
+.earth {
+    width: min(42%, 310px);
+    background-image: url("/static/assets/earth/day.png");
+    background-size: 200% 100%;
+    background-position: 45% center;
+    background-color: #12375f;
+    overflow: hidden;
+
+    box-shadow:
+        0 0 5px #b0e4ff,
+        0 0 22px #3d9eff88,
+        0 0 65px #1464bc44;
+}
+
+/* Cloud layer */
+
+.earth::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-image: url("/static/assets/earth/clouds.png");
+    background-size: 200% 100%;
+    background-position: 45% center;
+    opacity: 0.45;
+    mix-blend-mode: screen;
+}
+
+/* Planet lighting */
+
+.earth::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 25%,
+        rgba(255, 255, 255, 0.12),
+        transparent 40%,
+        rgba(0, 5, 15, 0.35) 65%,
+        rgba(0, 3, 10, 0.95) 100%
+    );
+    box-shadow: inset -18px -12px 35px #0009;
+}
+
+/* Orbital atmosphere */
+
+.orbit-map {
+    background:
+        radial-gradient(1px 1px at 12% 22%, white, transparent),
+        radial-gradient(1px 1px at 72% 15%, white, transparent),
+        radial-gradient(2px 2px at 84% 65%, #b4d7ff, transparent),
+        radial-gradient(1px 1px at 25% 78%, white, transparent),
+        radial-gradient(1px 1px at 65% 90%, white, transparent),
+        radial-gradient(ellipse at center, #102d4c, #030710 75%);
+}
+
+.orbit-path {
+    border-color: rgba(153, 205, 255, 0.55);
+    box-shadow: 0 0 12px #549aff22;
+}
+
+.sector.active {
+    box-shadow: 0 0 18px #e8c78e99;
+}
+
+/* Compact desktop layout */
+
+@media (min-width: 1051px) {
+
+    .game-layout {
+        max-width: 1800px;
+        grid-template-columns: 300px minmax(0, 1fr);
+        padding: 14px 20px;
+        gap: 16px;
+    }
+
+    .control-panel {
+        padding: 14px;
+    }
+
+    .robot-companion {
+        padding-bottom: 10px;
+    }
+
+    .settings h2 {
+        margin: 13px 0 8px;
+    }
+
+    .settings button,
+    .settings select {
+        padding: 9px 12px;
+    }
+
+    .agent-grid button {
+        min-height: 40px;
+    }
+
+    .mission-area {
+        gap: 12px;
+    }
+
+    .orbit-map {
+        height: clamp(280px, 43vh, 500px);
+    }
+
+    .earth {
+        width: auto;
+        height: 58%;
+    }
+
+    .telemetry-bar {
+        padding: 12px;
+    }
+
+    .decision-panel,
+    .progress-panel {
+        padding: 12px 18px;
+    }
+
+    .playback-controls {
+        padding: 10px;
+    }
+
+    .gold-button {
+        margin-top: 10px;
+    }
+}
+
+/* ======================================
+   LAFFA - Gameplay Layout Refinement
+   ====================================== */
+
+.orbit-map {
+    background:
+        radial-gradient(ellipse at 50% 55%, #14395d55, transparent 65%),
+        radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 80px, #a8caff, transparent),
+        radial-gradient(1.5px 1.5px at 150px 120px, #fff, transparent),
+        radial-gradient(1px 1px at 220px 60px, #ffe4b1, transparent),
+        #030710;
+
+    background-size:
+        100% 100%,
+        250px 190px,
+        310px 230px,
+        270px 210px,
+        350px 290px,
+        auto;
+}
+
+.earth {
+    background-position: 45% 50%;
+    box-shadow:
+        0 0 6px #b0e4ff,
+        0 0 25px #3d9eff88,
+        0 0 70px #1464bc55;
+}
+
+.robot-message {
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 10px;
+}
+
+.robot {
+    min-width: 72px;
+    width: 72px;
+}
+
+.robot-head {
+    height: 60px;
+}
+
+.robot-body {
+    width: 45px;
+    height: 34px;
+}
+
+@media (min-width: 1051px) {
+
+    .challenge-header {
+        min-height: 58px;
+        padding: 8px 20px;
+    }
+
+    .game-layout {
+        grid-template-columns: 290px minmax(0, 1fr);
+        padding: 12px;
+        gap: 14px;
+    }
+
+    .control-panel {
+        padding: 12px;
+    }
+
+    .settings h2 {
+        margin: 10px 0 7px;
+        font-size: 13px;
+    }
+
+    .settings button,
+    .settings select {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .agent-grid button {
+        min-height: 36px;
+    }
+
+    .robot-companion {
+        gap: 10px;
+        padding-bottom: 10px;
+    }
+
+    .mission-area {
+        gap: 10px;
+    }
+
+    .orbit-map {
+        height: clamp(260px, 42vh, 480px);
+    }
+
+    .earth {
+        height: 65%;
+        width: auto;
+    }
+
+    .telemetry-bar {
+        padding: 10px;
+    }
+
+    .telemetry-bar strong {
+        font-size: 20px;
+    }
+
+    .decision-panel,
+    .progress-panel {
+        padding: 12px 16px;
+    }
+
+    #agent-action {
+        font-size: 27px;
+    }
+
+    .decision-panel p,
+    .progress-panel p {
+        margin: 8px 0;
+    }
+
+    .playback-controls {
+        padding: 8px;
+    }
+
+    .playback-controls button {
+        padding: 9px 14px;
+    }
+
+    .gold-button {
+        margin-top: 8px;
+    }
+}
+/* ======================================
+   LAFFA - Robot Companion
+   ====================================== */
+
+.robot {
+    width: 110px;
+    min-width: 110px;
+    position: relative;
+    animation: robot-float 4s ease-in-out infinite;
+}
+
+.robot-image {
+    display: block;
+    width: 100%;
+    height: 145px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 12px rgba(80, 170, 255, 0.25));
+    transition: opacity 0.3s ease;
+}
+
+.robot-companion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.robot-message {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 12px;
+    border: 1px solid rgba(232, 199, 142, 0.25);
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        #142538,
+        #09121e
+    );
+}
+
+.robot-message strong {
+    color: #ffe4b1;
+}
+
+.robot-message p {
+    color: #c0cbd8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .robot {
+        animation: none;
+    }
+}
+/* Robot companion refinement */
+
+.robot {
+    width: 120px;
+    min-width: 120px;
+}
+
+.robot-image {
+    height: 155px;
+    filter: drop-shadow(0 5px 15px rgba(80, 170, 255, 0.3));
+}
+
+.robot-message {
+    position: relative;
+    padding: 10px;
+    border-color: rgba(232, 199, 142, 0.3);
+}
+
+.robot-message::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 35%;
+    width: 12px;
+    height: 12px;
+    background: #142538;
+    border-left: 1px solid rgba(232, 199, 142, 0.3);
+    border-bottom: 1px solid rgba(232, 199, 142, 0.3);
+    transform: rotate(45deg);
+}
+
+.robot-message strong {
+    font-size: 12px;
+}
+
+/* ======================================
+   LAFFA - Space Game Assets
+   ====================================== */
+
+/* Space background */
+
+body {
+    background:
+        linear-gradient(
+            rgba(3, 7, 15, 0.65),
+            rgba(3, 7, 15, 0.85)
+        ),
+        url("/static/assets/space/starfield.png")
+        center center / cover fixed no-repeat;
+}
+
+body::before {
+    display: none;
+}
+
+/* Orbital gameplay background */
+
+.orbit-map {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(12, 43, 75, 0.15),
+            rgba(0, 3, 10, 0.4)
+        ),
+        url("/static/assets/space/starfield.png")
+        center center / cover no-repeat;
+
+    border: 1px solid rgba(145, 185, 225, 0.25);
+    box-shadow: inset 0 0 60px #0006;
+}
+
+/* Earth atmosphere */
+
+.earth {
+    box-shadow:
+        0 0 4px #c0eaff,
+        0 0 18px #4bb5ff,
+        0 0 45px #247de077,
+        0 0 85px #247de033;
+}
+
+.earth::after {
+    background: radial-gradient(
+        circle at 28% 25%,
+        rgba(255, 255, 255, 0.12),
+        transparent 35%,
+        rgba(0, 5, 15, 0.25) 60%,
+        rgba(0, 3, 10, 0.95) 100%
+    );
+}
+
+/* Orbital path */
+
+.orbit-path {
+    border: 1px solid rgba(150, 205, 255, 0.65);
+    box-shadow:
+        0 0 12px #6ebcff33,
+        inset 0 0 10px #6ebcff15;
+}
+
+.sector {
+    background: #071321;
+    border-color: #6d9bc5;
+    box-shadow: 0 0 10px #63b5ff33;
+}
+
+.sector.active {
+    background: #ffe1a0;
+    color: #17120b;
+    box-shadow: 0 0 20px #ffcf79aa;
+}
+
+/* Realistic satellite */
+
+.satellite {
+    width: clamp(95px, 12vw, 165px);
+    z-index: 6;
+    transition:
+        left 0.7s ease,
+        top 0.7s ease;
+}
+
+.satellite-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px #75bdff66);
+}
+
+/* Ground station */
+
+.ground-station {
+    position: absolute;
+    left: 7%;
+    bottom: 5%;
+    width: 85px;
+    z-index: 3;
+    text-align: center;
+    pointer-events: none;
+}
+
+.ground-station img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 10px #55baff55);
+}
+
+.ground-station span {
+    display: block;
+    margin-top: 5px;
+    color: #a8bfd5;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* Glass panels */
+
+.control-panel,
+.telemetry-bar,
+.decision-panel,
+.progress-panel,
+.playback-controls {
+    background: linear-gradient(
+        145deg,
+        rgba(13, 27, 42, 0.93),
+        rgba(4, 12, 22, 0.89)
+    );
+
+    border-color: rgba(159, 190, 222, 0.22);
+    backdrop-filter: blur(15px);
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 760px) {
+    .ground-station {
+        width: 55px;
+        left: 4%;
+        bottom: 4%;
+    }
+
+    .satellite {
+        width: 90px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .satellite {
+        transition: none;
+    }
+}
+body {
+    background-color: #030710;
+}
+
+.orbit-map {
+    background-color: #030710;
+}
+
+/* ======================================
+   LAFFA - Interactive Mission Effects
+   ====================================== */
+
+/* Capture effect */
+
+.earth.capture-effect::before {
+    background: radial-gradient(
+        circle at center,
+        rgba(65, 220, 255, 0.65),
+        transparent 70%
+    );
+    animation: capture-pulse 0.9s ease-out;
+}
+
+@keyframes capture-pulse {
+    0%   { opacity: 0; }
+    40%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Transmission effect */
+
+.ground-station.transmit-effect img {
+    animation: transmit-pulse 0.9s ease-out;
+}
+
+@keyframes transmit-pulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px #55baff55);
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 0 15px #40ffcb)
+            drop-shadow(0 0 25px #40ffcb);
+    }
+}
+
+/* Recharge effect */
+
+.satellite.recharge-effect .satellite-image {
+    animation: recharge-pulse 0.9s ease-out;
+}
+
+@keyframes recharge-pulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px #75bdff66);
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 0 15px #ffd36a)
+            drop-shadow(0 0 30px #ffbf38);
+    }
+}
+
+/* Communication outage */
+
+.ground-station.outage-effect img {
+    filter: grayscale(0.8)
+            drop-shadow(0 0 12px #ff4545);
+}
+
+.ground-station.outage-effect span {
+    color: #ff7777;
+}
+
+/* Emergency mission */
+
+.progress-panel.emergency-effect {
+    border-color: #ffb34d;
+    box-shadow: 0 0 18px #ffb34d33;
+}
+
+/* Low battery */
+
+#game-battery.low-battery {
+    color: #ff7777;
+}
+
+/* Signal and observation effects */
+
+.mission-beam {
+    position: absolute;
+    height: 4px;
+    transform-origin: left center;
+    pointer-events: none;
+    z-index: 5;
+    border-radius: 50px;
+    animation: beam-flash 0.9s ease-out forwards;
+}
+
+.mission-beam.capture {
+    background: #67dfff;
+    box-shadow: 0 0 15px #36caff;
+}
+
+.mission-beam.transmit {
+    background: #51ffbc;
+    box-shadow: 0 0 15px #51ffbc;
+}
+
+@keyframes beam-flash {
+    0%   { opacity: 0; }
+    25%  { opacity: 1; }
+    75%  { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mission-beam {
+        animation: none;
+        opacity: 0.8;
+    }
+}
+
+/* ======================================
+   LAFFA - Experiment Results Screen
+   ====================================== */
+
+.experiment-results {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(2, 6, 14, 0.85);
+    backdrop-filter: blur(12px);
+    overflow-y: auto;
+}
+
+.experiment-results[hidden] {
+    display: none !important;
+}
+
+.results-window {
+    position: relative;
+    width: min(850px, 100%);
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(8, 20, 34, 0.95),
+            rgba(3, 8, 17, 0.97)
+        ),
+        url("/static/assets/space/starfield.png")
+        center / cover;
+
+    border: 1px solid rgba(232, 199, 142, 0.35);
+
+    box-shadow:
+        0 0 45px rgba(232, 199, 142, 0.08),
+        0 20px 80px rgba(0, 0, 0, 0.6);
+
+    animation: results-appear 0.4s ease-out;
+}
+
+@keyframes results-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Close button */
+
+.results-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    font-size: 24px;
+    border-radius: 50%;
+    color: #b7c4d3;
+}
+
+/* Branding */
+
+.results-brand {
+    font-family: "Cormorant", serif;
+    font-size: 26px;
+    letter-spacing: 5px;
+    color: #ffe4b1;
+    margin-bottom: 12px;
+}
+
+/* Mission heading and robot */
+
+.results-heading {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 12px 0 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+#result-robot {
+    width: 125px;
+    height: 155px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px #65baff33);
+}
+
+.results-eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin: 0 0 10px;
+}
+
+#experiment-result-title {
+    font-family: "Cormorant", serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0 0 12px;
+    color: #ffe4b1;
+}
+
+#experiment-result-description {
+    font-size: 13px;
+    color: #aab9c9;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Actual experiment metrics */
+
+.experiment-results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.result-metric {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(15, 29, 44, 0.65);
+    min-width: 0;
+}
+
+.result-metric small {
+    display: block;
+    font-size: 11px;
+    color: #9caebe;
+    margin-bottom: 9px;
+}
+
+.result-metric strong {
+    display: block;
+    font-family: "Mission Mono", monospace;
+    font-size: 19px;
+    font-weight: 500;
+    color: #ffe4b1;
+    overflow-wrap: anywhere;
+}
+
+#exp-result-controller,
+#exp-result-scenario,
+#exp-result-mode {
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+}
+
+/* Mission outcome */
+
+.experiment-outcome {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 17px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(4, 12, 22, 0.7);
+}
+
+.experiment-outcome small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.experiment-outcome strong {
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+#exp-result-status.success {
+    color: #4ce0a1;
+}
+
+#exp-result-status.failure {
+    color: #ff9696;
+}
+
+/* Success and failure styling */
+
+.results-window.success {
+    border-color: rgba(76, 224, 161, 0.5);
+}
+
+.results-window.failure {
+    border-color: rgba(232, 199, 142, 0.4);
+}
+
+.results-window.success #experiment-result-title {
+    color: #7ee8bb;
+}
+
+/* Results navigation */
+
+.experiment-result-actions {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.experiment-result-actions button,
+.results-home {
+    min-height: 44px;
+    padding: 12px 15px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.experiment-result-actions .gold-button {
+    margin: 0;
+}
+
+.results-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: #d3deea;
+}
+
+.results-home:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.results-footnote {
+    text-align: center;
+    color: #788b9e;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin: 18px 0 0;
+}
+
+/* Decision History */
+
+.decision-history {
+    padding: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.decision-history h2 {
+    margin-top: 0;
+}
+
+#history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: rgba(5, 14, 25, 0.75);
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.history-step {
+    color: var(--muted);
+}
+
+.history-action {
+    flex: 1;
+    color: var(--text);
+}
+
+.history-reward.positive {
+    color: #4ce0a1;
+}
+
+.history-reward.negative {
+    color: #ff9696;
+}
+
+/* Responsive results screen */
+
+@media (max-width: 760px) {
+
+    .experiment-results {
+        padding: 12px;
+    }
+
+    .results-window {
+        padding: 20px;
+        max-height: calc(100dvh - 24px);
+    }
+
+    .results-heading {
+        gap: 12px;
+    }
+
+    #result-robot {
+        width: 85px;
+        height: 110px;
+    }
+
+    .experiment-results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .experiment-result-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .result-metric strong {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .results-window {
+        animation: none;
+    }
+}
+
+/* ======================================
+   LAFFA - Online Learning Panel
+   ====================================== */
+
+.learning-panel {
+    padding: 20px;
+    border: 1px solid rgba(76, 224, 161, 0.35);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(12, 32, 40, 0.95),
+        rgba(4, 12, 22, 0.95)
+    );
+
+    box-shadow: 0 0 20px #4ce0a110;
+}
+
+.learning-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.learning-heading h2 {
+    font-family: "Cormorant", serif;
+    font-size: 28px;
+    color: #ffe4b1;
+    margin: 0;
+}
+
+.learning-badge {
+    color: #4ce0a1;
+    background: #4ce0a112;
+    border: 1px solid #4ce0a144;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.learning-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 12px 0 18px;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.learning-metric {
+    padding: 14px;
+    background: rgba(4, 12, 22, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.learning-metric small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.learning-metric strong {
+    font-family: "Mission Mono", monospace;
+    font-size: 20px;
+    color: #ffe4b1;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+#learning-delta.positive {
+    color: #4ce0a1;
+}
+
+#learning-delta.negative {
+    color: #ff9696;
+}
+
+.learning-protection {
+    color: #4ce0a1;
+    font-size: 11px;
+    margin: 16px 0 0;
+}
+
+@media (max-width: 1000px) {
+    .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
