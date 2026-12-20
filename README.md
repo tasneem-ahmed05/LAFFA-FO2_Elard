@@ -523,3 +523,24 @@ seeds. Negative returns can reflect battery depletion. Results vary by seed.
   battery ≥ 5. A goal-conditioned worker receives mission reward plus battery
   change for Energy or a capture/transmit bonus for Science. Flat Q-learning
   uses the same state features and valid actions without goals.
+
+### Live robot missions in AI Challenge
+
+Select B2 or B5 under Experiment Mode, then Start Experiment. Next Step
+advances one decision. Play advances automatically every 2.4 seconds plus
+request time. Restart replays the active mission. Start Experiment applies
+new settings. The initial panel previews the next decision. Subsequent
+panels report the executed step, battery change and immediate mission reward.
+
+The two controllers train for 200 normal missions with policy seed 42 and
+use frozen greedy policies during play. Mission seed 249 demonstrates both
+conflicting requests and goal switches in Normal. Change the mission seed
+or scenario to test other conditions. In B2, separate role scores include
+incentives and should not be added to the satellite's reward. In B5 the
+manager can renew the same goal. A goal guides the worker through training
+incentives and does not force a particular action.
+
+The end screen compares one mission against random valid actions (B2) or a
+trained flat policy (B5) on the same configuration and seed. Manual outages
+or emergency injections disable this comparison until reset. Bonus Lab runs
+a separate 50-mission comparison on the standard configuration.

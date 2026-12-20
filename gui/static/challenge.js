@@ -1,4 +1,5 @@
 
+import { isTeam, setupTeam, renderTeam, teamLog } from "./flight.js";
 import { api, request } from "./api.js";
 
 // LAFFA - AI Challenge
@@ -19,6 +20,7 @@ const agentNames = {
     q_learning: "Q-Learning",
     sarsa: "SARSA",
     expected_sarsa: "Expected SARSA",
+    crew: "Multi-Agent RL", hierarchy: "Hierarchical RL",
     ensemble: "Ensemble"
 };
 
@@ -290,6 +292,7 @@ function render() {
     updateVisualEffects(frame);
     renderDecisionHistory();
     renderLearning();
+    renderTeam(frame);
 
     if (s.terminated) {
         pause();
@@ -339,6 +342,7 @@ function updateControls() {
     $("challenge-scenario").disabled =
         busy || running;
 
+    $("mission-seed").disabled = busy || running;
     $("experiment-mode").disabled =
         busy || running;
 
@@ -370,7 +374,7 @@ async function playLoop() {
         frame &&
         !frame.snapshot.terminated
     ) {
-        timer = setTimeout(playLoop, 1000);
+        timer = setTimeout(playLoop, isTeam(activeExperimentMode) ? 2400 : 1000);
     }
 }
 
@@ -401,11 +405,15 @@ async function startExperiment() {
             );
         }
 
+        const team = isTeam(mode);
+        if (team && (!$("mission-seed").value || !$("mission-seed").checkValidity())) {
+            throw new Error("Choose a mission seed from 0 to 99999.");
+        }
         const newFrame = await api.start({
-            agent: selectedAgent,
+            agent: team ? mode : selectedAgent,
             scenario: $("challenge-scenario").value,
-            seed: 20000,
-            policy_seed: 12345,
+            seed: team ? Number($("mission-seed").value) : 20000,
+            policy_seed: team ? 42 : 12345,
             parameters: {},
             online_learning: mode === "online"
         });
@@ -414,6 +422,7 @@ async function startExperiment() {
         history = [];
 
         activeExperimentMode = mode;
+        $("results-compare-agents").textContent = team ? "Bonus Lab · 50 missions →" : "Compare Agents →";
 
         resetAdaptiveEnvironment();
 
@@ -469,7 +478,7 @@ async function executeCommand(op) {
         if (frame.transition?.executed_action) {
             history.push({
                 step: frame.snapshot.tick,
-                action: frame.transition.executed_action.name,
+                action: teamLog(frame.transition),
                 reward: frame.transition.reward
             });
         }
@@ -781,7 +790,7 @@ function showExperimentResults() {
             ? "Online Learning"
             : activeExperimentMode === "adaptive"
                 ? "Adaptive Environment"
-                : "Standard Mission";
+                : isTeam(activeExperimentMode) ? agentNames[activeExperimentMode] : "Standard Mission";
 
     $("exp-result-reward").textContent =
         Number(s.total_reward).toFixed(2);
@@ -999,6 +1008,7 @@ function renderLearning() {
 // ======================================
 
 function syncExperimentMode() {
+    setupTeam($("experiment-mode").value);
     const mode = $("experiment-mode").value;
 
     if (
@@ -1109,7 +1119,9 @@ $("try-another-challenge").addEventListener("click", () => {
 $("results-compare-agents").addEventListener("click", () => {
     closeExperimentResults();
 
-    $("compare-agents").click();
+    if (isTeam(activeExperimentMode)) {
+        location.href = "/static/bonus.html?mode=" + activeExperimentMode;
+    } else $("compare-agents").click();
 });
 
 // ======================================

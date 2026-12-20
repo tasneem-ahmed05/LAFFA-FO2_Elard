@@ -49,3 +49,64 @@ class BonusTests(unittest.TestCase):
                 "/api/bonus/voice", json=dict(samples=samples, query=tone(f + 1))
             )
             self.assertEqual(response.json()["command"], word)
+
+    def test_live_robots_match_lab_and_reset(self):
+        from uuid import uuid4
+        from gui.bonus import frozen_pair
+
+        client = TestClient(app)
+        for mode in ("crew", "hierarchy"):
+            frame = client.post(
+                "/api/sessions", json=dict(agent=mode, seed=249, policy_seed=42)
+            ).json()
+            path = "/api/sessions/" + frame["session_id"] + "/commands"
+
+            def advance(op):
+                body = dict(
+                    command_id=str(uuid4()), expected_revision=frame["revision"], op=op
+                )
+                response = client.post(path, json=body)
+                self.assertEqual(response.status_code, 200)
+                return response.json()
+
+            original = frame["next_decision"]["plan"]
+            reward, success, totals, trace = episode(
+                mode, frozen_pair(mode, 42), 249, False
+            )
+            for tick, decision, action, battery, points in trace:
+                plan = frame["next_decision"]["plan"]
+                frame = advance("step")
+                transition = frame["transition"]
+                self.assertEqual(transition["executed_decision"]["plan"], plan)
+                self.assertEqual(transition["executed_action"]["name"], action)
+                self.assertEqual(frame["snapshot"]["battery"], battery)
+                self.assertEqual(frame["snapshot"]["tick"], tick)
+                self.assertAlmostEqual(transition["reward"], points)
+                if mode == "crew":
+                    self.assertEqual(decision, plan["payload"] + " / " + plan["power"])
+                else:
+                    self.assertEqual(decision, f'{plan["goal"]} · step {plan["step"]}')
+            self.assertEqual(frame["snapshot"]["metrics"]["success"], success)
+            self.assertAlmostEqual(frame["snapshot"]["total_reward"], reward)
+            if mode == "crew":
+                self.assertEqual(
+                    transition["team"]["totals"], [round(x, 2) for x in totals]
+                )
+            frame = advance("reset")
+            self.assertEqual(frame["next_decision"]["plan"], original)
+            self.assertIsNone(frame["transition"])
+            frame = advance("force_outage")
+            self.assertIsNone(frame["reference"])
+            self.assertEqual(frame["snapshot"]["tick"], 0)
+            frame = advance("step")
+            if mode == "hierarchy":
+                self.assertEqual(
+                    frame["transition"]["executed_decision"]["plan"]["step"], 1
+                )
+            else:
+                self.assertEqual(
+                    frame["transition"]["team"]["totals"],
+                    [round(x, 2) for x in frame["transition"]["team"]["rewards"]],
+                )
+            frame = advance("reset")
+            self.assertIsNotNone(frame["reference"])

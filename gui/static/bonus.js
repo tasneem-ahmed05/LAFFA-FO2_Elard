@@ -27,6 +27,8 @@ function reset(){
   $("results").replaceChildren();
   $("status").textContent = "اضغط «شغّل المقارنة» لتجربة 50 مهمة لكل طرف.";
 }
+const requested = new URLSearchParams(location.search).get("mode");
+if (Object.hasOwn(experiments,requested)) $("kind").value = requested;
 form.oninput = reset;
 reset();
 

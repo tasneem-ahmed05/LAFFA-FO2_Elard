@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LAFFA | AI Challenge</title>
     <link rel="stylesheet" href="/static/styles/challenge.css">
+    <link rel="stylesheet" href="/static/styles/flight.css">
 </head>
 
 <body>
@@ -15,7 +16,7 @@
 
         <nav>
             <a href="/">Home</a>
-            <button class="active">AI Challenge</button>
+            <a href="/static/bonus.html">Bonus Lab</a>
             <button id="compare-agents">Compare Agents</button>
         </nav>
     </header>
@@ -44,7 +45,21 @@
             </div>
 
             <section class="settings">
-                <h2>Controller</h2>
+                <h2>Experiment Mode</h2>
+
+                <select id="experiment-mode">
+                    <option value="standard">Standard Mission</option>
+                    <option value="adaptive">Adaptive Environment</option>
+                    <option value="online">Online Learning</option>
+                    <option value="crew">B2 · Multi-Agent RL</option>
+                    <option value="hierarchy">B5 · Hierarchical RL</option>
+                </select>
+
+                <div id="team-setup" hidden>
+                    <p dir="rtl" id="team-help"></p>
+                    <label>Mission seed <input type="number" min="0" max="99999" value="249" id="mission-seed"></label>
+                </div>
+                <div id="solo-choice"><h2>Controller</h2>
 
                 <div class="agent-grid">
                     <button data-agent="q_learning">Q-Learning</button>
@@ -53,7 +68,7 @@
                     <button data-agent="ensemble" class="selected">Ensemble</button>
                 </div>
 
-                <h2>Scenario</h2>
+                </div><h2>Scenario</h2>
 
                 <select id="challenge-scenario">
                     <option value="normal">Normal</option>
@@ -63,14 +78,6 @@
                     <option value="stress">Stress</option>
                     <option value="clear">Clear</option>
                     <option value="emergency">Emergency</option>
-                </select>
-
-                <h2>Experiment Mode</h2>
-
-                <select id="experiment-mode">
-                    <option value="standard">Standard Mission</option>
-                    <option value="adaptive">Adaptive Environment</option>
-                    <option value="online">Online Learning</option>
                 </select>
 
                 <h2>Challenge the Agent</h2>
@@ -158,6 +165,7 @@
 
             </div>
 
+            <section id="flight" hidden aria-live="polite"></section>
             <div class="mission-information">
 
                 <section class="decision-panel">
@@ -399,6 +407,7 @@
 
             </div>
 
+            <div id="team-result" dir="rtl" hidden></div>
             <!-- Results Actions -->
 
             <div class="experiment-result-actions">

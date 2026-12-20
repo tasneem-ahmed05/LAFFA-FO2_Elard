@@ -22,7 +22,7 @@ from .speech import recognize
 class Start(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    agent: Literal["q_learning", "sarsa", "expected_sarsa", "ensemble", "baseline"] = "ensemble"
+    agent: Literal["q_learning", "sarsa", "expected_sarsa", "ensemble", "baseline", "crew", "hierarchy"] = "ensemble"
 
     scenario: Literal["normal", "low_battery", "cloudy", "outage", "stress", "clear", "emergency"] = "normal"
 

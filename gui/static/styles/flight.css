@@ -1,0 +1,44 @@
+#team-setup[hidden], #solo-choice[hidden], #flight[hidden], #team-result[hidden]{display:none}
+#team-setup,#team-result,#flight{
+  background:linear-gradient(110deg,#0d2535eb,#111b30ed 60%,#292035ed);
+  border:1px solid #76cde54d;border-radius:16px;padding:12px;color:#e4f3ff;
+  font:14px/1.55 Tahoma,Arial,sans-serif
+}
+#team-setup{margin-top:10px}
+#team-setup p{margin:0 0 9px}
+#team-setup label,.fleet-head,.pod,.fleet-row,.route{display:flex;align-items:center;gap:10px}
+#mission-seed{width:90px;padding:6px;background:#081725;border:1px solid #47748c;border-radius:7px;color:white}
+#flight{padding:10px 16px;order:0}
+.fleet-head{justify-content:space-between;flex-wrap:wrap;font:600 11px/1.4 system-ui;letter-spacing:1.2px;color:#abd0e7}
+.fleet-row{margin:8px 0}
+.pod{--tone:#78f4e4;flex:1;min-width:0;background:#071322ae;border:1px solid #35536a;border-radius:12px;padding:6px 12px}
+.pod.violet{--tone:#d5aaff}
+.pod.active{border-color:var(--tone);box-shadow:inset 0 0 18px #93dbff12}
+.pod img{height:66px;width:66px;object-fit:contain;filter:drop-shadow(0 0 8px #64d9eb44)}
+.pod.violet img{filter:hue-rotate(65deg) drop-shadow(0 0 8px #b079fa66);transform:scaleX(-1)}
+.pod b{display:block;font:700 12px/1.5 system-ui;letter-spacing:.7px;color:var(--tone)}
+.pod strong{font-size:17px}
+.pod small{display:block;color:#c4d1e1;font-size:12px}
+.route{justify-content:center;text-align:center;flex-wrap:wrap}
+.route b{color:#ffde94}
+.link-pulse{color:#f5cf80;font-size:23px}
+#flight .reason{text-align:center;color:#d6e4f2}
+#team-result{margin:12px 0}
+#team-result b{color:#83eadb}
+body.team-live .playback-controls{order:1}
+body.team-live .mission-information,body.team-live .decision-history,body.team-live #game-error{order:2}
+body.team-live .orbit-map{height:clamp(230px,34vh,390px)}
+body.team-live .history-action{font-size:12px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+ .pod.active img{animation:robot-hop .6s ease-out}
+ .link-pulse{animation:signal-hop .8s ease-in-out}
+ .route b{animation:signal-hop .55s .18s backwards}
+ @keyframes robot-hop{50%{translate:0 -6px}}
+ @keyframes signal-hop{from{opacity:.3;translate:-6px}to{opacity:1;translate:0}}
+}
+@media(max-width:740px){
+ .pod{flex-direction:column;text-align:center;padding:5px;gap:0}
+ .pod img{height:46px;width:46px}
+ .pod b{font-size:10px}.pod strong{font-size:14px}
+ .fleet-row{gap:4px}#flight{padding:10px}
+}

@@ -12,6 +12,7 @@ from orbitmind import Action, Config, SatelliteEnv, scenario
 from ensemble_person4 import EnsembleAgent
 from baseline import RuleBasedAgent
 from .artifacts import AGENTS, MODEL_FILES, SCENARIOS, IntegrationError
+from .bonus import FlightTeam
 from .online_learning import OnlineLearner
 
 
@@ -368,13 +369,16 @@ class Simulation:
 
     def _reset(self, seed):
 
-        policy = Policy(
-            self.artifacts,
-            self.settings["agent"],
-            self.config,
-            self.settings["policy_seed"],
-            self.settings["robustness"]
-        )
+        self.team = self.settings["agent"] in ("crew", "hierarchy")
+        if self.team and self.settings.get("online_learning"):
+            raise IntegrationError(422, "Select one experiment mode")
+        if self.team:
+            policy = FlightTeam(self.settings["agent"], self.settings["policy_seed"], seed, self.config)
+        else:
+            policy = Policy(
+                self.artifacts, self.settings["agent"], self.config,
+                self.settings["policy_seed"], self.settings["robustness"]
+            )
 
         online = None
 
@@ -421,6 +425,15 @@ class Simulation:
 
         if not valid_actions:
             return None
+
+        if self.team:
+            action, plan = self.policy.plan(self.env)
+            return {
+                "decision_id": str(uuid4()), "revision": self.revision,
+                "controller": self.policy.mode, "state": list(state),
+                "selected_action": action_data(action), "plan": plan,
+                "valid_actions": [int(a) for a in valid_actions],
+            }
 
         # Original inference mode.
 
@@ -492,6 +505,7 @@ class Simulation:
 
         return {
             "schema_version": "1.0",
+            **({"reference": deepcopy(self.policy.reference)} if self.team else {}),
 
             "session_id": self.id,
 
@@ -642,6 +656,9 @@ class Simulation:
 
                 done = False
 
+                if self.team and body["action"] is not None:
+                    raise IntegrationError(409, "Robot controllers choose their own actions")
+
                 # Online learning uses automatic
                 # agent decisions only.
 
@@ -732,6 +749,11 @@ class Simulation:
                         }
 
                         # ==========================
+                        if self.team:
+                            self.transition["team"] = self.policy.commit(
+                                decision["plan"], action, old_state.battery, reward, after
+                            )
+
                         # Actual Online Learning
                         # ==========================
 
@@ -812,6 +834,8 @@ class Simulation:
                                 "Unknown operation"
                             )
 
+                        if self.team:
+                            self.policy.reference = None
                         self.transition = {
 
                             "operation": op,

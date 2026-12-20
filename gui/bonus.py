@@ -40,9 +40,41 @@ class Policy:
         self.previous = None
 
 
-def episode(mode, policies, seed, training, level=2, report=False):
+def observation(sector, state):
+    return (
+        sector,
+        state.battery,
+        state.routine_status,
+        state.emergency_status,
+        state.cloudy,
+        bool(state.outage_left),
+    )
+
+
+def resolve(payload, power, battery):
+    return power if power and (not payload or battery <= 2) else payload
+
+
+def team_rewards(r, action, battery, conflict):
+    return [
+        r + (action == CAPTURE) - 0.5 * conflict,
+        r + 0.5 * (action == RECHARGE and battery <= 3) - 0.5 * conflict,
+    ]
+
+
+def boundary(goal, duration, battery):
+    if goal is None:
+        return "initial"
+    if goal == "Energy" and battery >= 5:
+        return "charged"
+    if duration >= 3:
+        return "limit"
+    return None
+
+
+def episode(mode, policies, seed, training, level=2, report=False, config=None):
     env = SatelliteEnv(
-        Config(cloud_probability=0.1 * level, outage_probability=0.05 * level)
+        config or Config(cloud_probability=0.1 * level, outage_probability=0.05 * level)
     )
     state, _ = env.reset(seed=seed)
     first, second = policies
@@ -54,14 +86,7 @@ def episode(mode, policies, seed, training, level=2, report=False):
     goal = None
     while True:
         actions = env.valid_actions()
-        key = (
-            env.sector,
-            state.battery,
-            state.routine_status,
-            state.emergency_status,
-            state.cloudy,
-            bool(state.outage_left),
-        )
+        key = observation(env.sector, state)
         if mode == "crew":
             # Both agents submit simultaneous requests on one satellite bus.
             payload = first.choose(
@@ -74,14 +99,10 @@ def episode(mode, policies, seed, training, level=2, report=False):
                 reward=rewards[1],
             )
             conflict = bool(payload and power)
-            action = power if power and (not payload or state.battery <= 2) else payload
+            action = resolve(payload, power, state.battery)
             decision = f"{payload.name} / {power.name}"
         elif mode == "hierarchy":
-            if (
-                goal is None
-                or duration >= 3
-                or (goal == "Energy" and state.battery >= 5)
-            ):
+            if boundary(goal, duration, state.battery):
                 goal = first.choose(
                     key, ["Science", "Energy"], training, duration, option_return
                 )
@@ -96,10 +117,7 @@ def episode(mode, policies, seed, training, level=2, report=False):
             decision = "Random"
         nxt, r, done, _, info = env.step(action)
         if mode == "crew":
-            rewards = [
-                r + (action == CAPTURE) - 0.5 * conflict,
-                r + 0.5 * (action == RECHARGE and state.battery <= 3) - 0.5 * conflict,
-            ]
+            rewards = team_rewards(r, action, state.battery, conflict)
         elif mode == "hierarchy":
             option_return += GAMMA**duration * r
             duration += 1
@@ -211,3 +229,79 @@ def experiment(kind, seed):
             example_success=success,
         )
     return rows
+
+
+@lru_cache(maxsize=6)
+def trained(mode, seed):
+    """Share only learned values. Episode state belongs to each session."""
+    pair = Policy(seed), Policy(seed + 1)
+    for i in range(TRAIN):
+        episode(mode, pair, seed + i, True)
+    return tuple(p.q for p in pair)
+
+
+def frozen_pair(mode, seed):
+    pair = Policy(seed), Policy(seed + 1)
+    if mode != "random":
+        for policy, values in zip(pair, trained(mode, seed)):
+            policy.q = values.copy()
+    return pair
+
+
+class FlightTeam:
+    models = []
+
+    def __init__(self, mode, policy_seed, seed, config):
+        self.mode = mode
+        self.first, self.second = frozen_pair(mode, policy_seed)
+        self.goal = None
+        self.duration = 0
+        self.totals = [0.0, 0.0]
+        baseline = "flat" if mode == "hierarchy" else "random"
+        score, success, _, trace = episode(
+            baseline, frozen_pair(baseline, policy_seed), seed, False, config=config
+        )
+        self.reference = dict(
+            mode=baseline, reward=round(score, 2), success=success, steps=len(trace)
+        )
+
+    def plan(self, env):
+        state = env.state()
+        key = observation(env.sector, state)
+        actions = env.valid_actions()
+        if self.mode == "crew":
+            payload = self.first.choose(
+                key, [a for a in actions if a != RECHARGE], False
+            )
+            power = self.second.choose(
+                key, [a for a in actions if a in (IDLE, RECHARGE)], False
+            )
+            return resolve(payload, power, state.battery), dict(
+                payload=payload.name, power=power.name, conflict=bool(payload and power)
+            )
+        reason = boundary(self.goal, self.duration, state.battery)
+        goal = (
+            self.first.choose(key, ["Science", "Energy"], False)
+            if reason
+            else self.goal
+        )
+        action = self.second.choose((key, goal), actions, False)
+        return action, dict(
+            goal=goal,
+            step=1 if reason else self.duration + 1,
+            reason=reason,
+            previous=self.goal,
+        )
+
+    def commit(self, plan, action, battery, r, after):
+        if self.mode == "crew":
+            rewards = team_rewards(r, action, battery, plan["conflict"])
+            self.totals = [a + b for a, b in zip(self.totals, rewards)]
+            return dict(totals=[round(x, 2) for x in self.totals], rewards=rewards)
+        self.goal, self.duration = plan["goal"], plan["step"]
+        end = (
+            "terminal"
+            if after["terminated"]
+            else boundary(self.goal, self.duration, after["battery"])
+        )
+        return dict(end=end)
