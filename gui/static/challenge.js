@@ -1,4 +1,5 @@
 
+import { unlockSound, stopSound, intro, narrate } from "./commentary.js";
 import { isTeam, setupTeam, renderTeam, teamLog } from "./flight.js";
 import { api, request } from "./api.js";
 
@@ -9,6 +10,9 @@ const $ = id => document.getElementById(id);
 let selectedAgent = "ensemble";
 let frame = null;
 let running = false;
+let playbackId = 0;
+let speech = Promise.resolve();
+let introduced = false;
 let busy = false;
 let timer = null;
 let history = [];
@@ -293,6 +297,7 @@ function render() {
     renderDecisionHistory();
     renderLearning();
     renderTeam(frame);
+    $("sound-deck").hidden = !isTeam(frame.settings.agent);
 
     if (s.terminated) {
         pause();
@@ -316,6 +321,7 @@ function updateControls() {
 
     const online = Boolean(frame?.learning?.enabled);
 
+    $("test-audio").disabled = busy || running;
     $("game-play").disabled =
         !active || busy || running;
 
@@ -358,6 +364,8 @@ function updateControls() {
 }
 
 function pause() {
+    ++playbackId;
+    stopSound();
     running = false;
     clearTimeout(timer);
     timer = null;
@@ -367,14 +375,24 @@ function pause() {
 async function playLoop() {
     if (!running) return;
 
+    const id = playbackId;
+    const team = isTeam(activeExperimentMode);
+    if (team && !introduced && frame.snapshot.tick === 0) {
+        introduced = true;
+        await intro(activeExperimentMode);
+        if (id !== playbackId) return;
+    }
+    const started = performance.now();
     await adaptiveStep();
+    if (team && id === playbackId) await speech;
+    if (id !== playbackId) return;
 
     if (
         running &&
         frame &&
         !frame.snapshot.terminated
     ) {
-        timer = setTimeout(playLoop, isTeam(activeExperimentMode) ? 2400 : 1000);
+        timer = setTimeout(playLoop, team ? Math.max(300, 2400 - (performance.now()-started)) : 1000);
     }
 }
 
@@ -421,6 +439,7 @@ async function startExperiment() {
         frame = newFrame;
         history = [];
 
+        introduced = false;
         activeExperimentMode = mode;
         $("results-compare-agents").textContent = team ? "Bonus Lab · 50 missions →" : "Compare Agents →";
 
@@ -455,6 +474,11 @@ async function executeCommand(op) {
         return;
     }
 
+    const commandPlayback = playbackId;
+    if(isTeam(activeExperimentMode)) {
+        unlockSound();
+        stopSound();
+    }
     busy = true;
     updateControls();
 
@@ -471,6 +495,7 @@ async function executeCommand(op) {
         );
 
         if (op === "reset") {
+            introduced = false;
             history = [];
             resetAdaptiveEnvironment();
         }
@@ -483,7 +508,9 @@ async function executeCommand(op) {
             });
         }
 
+        const audible = commandPlayback === playbackId && op !== "reset" && isTeam(activeExperimentMode);
         render();
+        if (audible) speech = narrate(frame);
 
     } catch (error) {
         pause();
@@ -833,6 +860,7 @@ function showExperimentResults() {
 }
 
 function closeExperimentResults() {
+    stopSound();
     $("experiment-results").hidden = true;
 
     document.querySelector(".game-layout").inert = false;
@@ -1052,6 +1080,7 @@ $("game-play").addEventListener("click", () => {
 
     if (frame.snapshot.terminated) return;
 
+    if (isTeam(activeExperimentMode)) unlockSound();
     running = true;
 
     updateControls();
@@ -1180,3 +1209,7 @@ window.addEventListener("pagehide", () => {
 
 syncExperimentMode();
 updateControls();
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && isTeam(activeExperimentMode)) pause();
+});

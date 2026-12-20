@@ -42,3 +42,16 @@ body.team-live .history-action{font-size:12px;overflow-wrap:anywhere}
  .pod b{font-size:10px}.pod strong{font-size:14px}
  .fleet-row{gap:4px}#flight{padding:10px}
 }
+#sound-deck:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 18px;color:#ccdeed;font:13px system-ui}
+#sound-deck label{display:flex;gap:6px;align-items:center;cursor:pointer}
+#sound-deck input{accent-color:#78f4e4;width:auto;margin:0}
+#sound-deck #mix{width:96px}
+#sound-deck button{padding:5px 10px;font-size:12px}
+#speaking{font-weight:700;color:#90a9c1}
+#speaking:before{content:"● ";font-size:11px}
+.speaking #speaking{color:#78f4e4}
+.speaking .robot-image{filter:drop-shadow(0 0 9px #78f4e4)}
+@media(prefers-reduced-motion:no-preference){
+ .speaking .robot-image{animation:comms .55s infinite alternate ease-in-out}
+ @keyframes comms{to{translate:0 -4px;rotate:3deg}}
+}

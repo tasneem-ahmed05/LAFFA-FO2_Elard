@@ -527,8 +527,13 @@ seeds. Negative returns can reflect battery depletion. Results vary by seed.
 ### Live robot missions in AI Challenge
 
 Select B2 or B5 under Experiment Mode, then Start Experiment. Next Step
-advances one decision. Play advances automatically every 2.4 seconds plus
-request time. Restart replays the active mission. Start Experiment applies
+advances one decision. Play introduces the robots in Arabic and waits for each
+spoken explanation before advancing. With narration muted, steps are about
+2.4 seconds apart. Test audio previews a sample. Arabic voice and Game sounds
+can be switched independently. Volume defaults to 90%. The English interface
+uses local MP3 files and Web Audio, with no microphone or speech service needed.
+Pause interrupts commentary and Next Step replaces any unfinished line.
+Restart replays the active mission. Start Experiment applies
 new settings. The initial panel previews the next decision. Subsequent
 panels report the executed step, battery change and immediate mission reward.
 
