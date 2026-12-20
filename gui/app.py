@@ -15,6 +15,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
 from orbitmind import ENV_VERSION, scenario
 from .artifacts import Artifacts, IntegrationError, SCENARIOS
 from .session import Sessions
+from .bonus import experiment
+from .speech import recognize
 
 
 class Start(BaseModel):
@@ -183,6 +185,16 @@ def create_app(project=None):
     # ======================================
     # Frontend and Static Assets
     # ======================================
+
+
+    @app.get("/api/bonus/experiment")
+    def run_experiment(
+        kind: Literal["crew", "hierarchy", "adaptive", "online"],
+        seed: int = Query(42, ge=0, le=9999),
+    ):
+        return experiment(kind, seed)
+
+    app.post("/api/bonus/voice")(recognize)
 
     static = Path(__file__).resolve().parent / "static"
 

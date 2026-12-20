@@ -1,0 +1,51 @@
+import unittest
+import numpy as np
+from fastapi.testclient import TestClient
+from gui.app import app
+from gui.bonus import Policy, episode, experiment
+from gui.speech import WORDS
+
+
+class BonusTests(unittest.TestCase):
+    def test_both_agents_learn_and_freeze(self):
+        for mode in ("crew", "hierarchy"):
+            pair = Policy(42), Policy(43)
+            for seed in range(10):
+                episode(mode, pair, seed, True)
+            saved = [p.q.copy() for p in pair]
+            self.assertTrue(all(saved))
+            trace = episode(mode, pair, 100, False)[3]
+            self.assertTrue(trace)
+            self.assertEqual(saved, [p.q for p in pair])
+
+    def test_paired_runs(self):
+        for kind in ("crew", "hierarchy", "adaptive", "online"):
+            a, b = experiment(kind, 42)
+            self.assertEqual(len(a["curve"]), 8)
+            self.assertEqual(len(b["windows"]), 5)
+            if kind == "adaptive":
+                self.assertEqual({r[1] for r in b["windows"]}, {2})
+                self.assertGreater(len({r[1] for r in a["windows"]}), 1)
+            if kind == "online":
+                self.assertEqual(a["curve"], b["curve"])
+                self.assertEqual([r[1] for r in a["windows"]], [2, 5, 5, 5, 5])
+
+    def test_voice_api(self):
+        client = TestClient(app)
+
+        def tone(hz):
+            t = np.arange(8000) / 16000
+            return (0.3 * np.sin(2 * np.pi * hz * t)).tolist()
+
+        self.assertEqual(
+            client.post(
+                "/api/bonus/voice", json=dict(samples=[], query=[0] * 8000)
+            ).status_code,
+            422,
+        )
+        samples = [tone(f + d) for f in (300, 800, 1500) for d in (-2, 0, 2)]
+        for word, f in zip(WORDS, (300, 800, 1500)):
+            response = client.post(
+                "/api/bonus/voice", json=dict(samples=samples, query=tone(f + 1))
+            )
+            self.assertEqual(response.json()["command"], word)

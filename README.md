@@ -466,6 +466,60 @@ The approved LAFFA home has exactly three destinations: **Launch Mission**, **AI
 
 **Audio and assets:** all event sounds are original layered Web Audio synthesis with filtered noise, short reverb and compression. Charging/transmission/capture sounds are retained; communication loss/recovery, low energy, urgent requests, missed deadlines, cloud-related capture failure and terminal outcomes have distinct cues. Sound requires a user gesture. Original procedural ground geometry, cloud-region shaders and warning lights reuse bundled materials/textures. All historical imagery, fonts and Three.js licenses remain in `gui/static/assets/ATTRIBUTION.html` and the asset manifest. No new runtime dependency or external service is required.
 
-**Limits:** this is a discrete educational simulator, not orbital flight software. Cloud coverage is binary, communication windows are configured, and there are no attitude dynamics, partial transfers, physical radio propagation or live geographic targets. Ground terrain, signal arcs, illuminated panels and historical imagery explain confirmed operations; they are not new simulated hardware processes. Surface textures are 2048 pixels wide. Rendering performance depends on the laptop/browser; Low graphics mode reduces resolution/stars. Browser audio measurements verify finite, non-clipping output, not subjective sound quality. AI Lab, AI Insights, replay, comparisons and bonus challenges are not implemented.
+**Limits:** this is a discrete educational simulator, not orbital flight software. Cloud coverage is binary, communication windows are configured, and there are no attitude dynamics, partial transfers, physical radio propagation or live geographic targets. Ground terrain, signal arcs, illuminated panels and historical imagery explain confirmed operations; they are not new simulated hardware processes. Surface textures are 2048 pixels wide. Rendering performance depends on the laptop/browser; Low graphics mode reduces resolution/stars. Browser audio measurements verify finite, non-clipping output, not subjective sound quality. See Bonus Lab below for the current challenge comparisons.
 
 To reproduce actual challenge states, select **Q-Learning**, environment seed **20000**, policy seed **12345**, and unchanged scenario defaults. Cloudy obstructs Mission 3 at step 14 and clears at 15; Low Battery starts at 2/6 energy and recharges to 5/6 on step 1; Outage starts offline and recovers at step 2; Emergency starts with Mission 2, priority 3, deadline 4; Stress combines an emergency and outage at step 6 and low energy with obstruction at step 9; Normal receives emergency Mission 5 at step 18 and cloud obstruction at 19. Use Pause and Next Step after the accepted presentation settles. These timings are confirmed states, not scripted GUI events. Invalid captures and rare battery-depletion endings are additionally checked through isolated real-environment test fixtures, never injected into production missions.
+
+## Bonus Lab · discussion guide
+
+From the project folder with the Python environment active, run
+`python -m pip install -r gui/requirements.txt` and `python run_gui.py`.
+Visit http://127.0.0.1:8765/ in Chrome or Edge.
+
+### B1 · Voice in Launch Mission
+
+Begin a mission and select Voice. Opening Voice during enrollment pauses playback.
+Allow microphone access and record three examples each of Start, Stop and Reset.
+Wait for Listening before each word and use a quiet room. Select Speak command
+before each instruction. Start plays, Stop pauses and Reset restarts the same settings.
+Try 0.5× playback to leave time for Stop. Spoken replies use browser speech synthesis.
+Refresh or clear samples to enroll a different speaker.
+
+The browser sends short 16 kHz clips to the local Python server. Samples stay
+in tab memory between commands. No audio files are written by the app.
+Each request extracts 13 MFCCs using 25 ms windows, 10 ms hops and 26 mel filters.
+Uniform alignment initializes six ordered HMM states per word. EM fits two
+diagonal Gaussians per state. Fixed transitions permit staying or advancing.
+Viterbi scores are normalized by frame count. Silence and ambiguous scores
+can be rejected. This small isolated-word model can confuse similar sounds.
+It does not continuously listen or use browser speech recognition.
+
+### B2–B5 · Bonus Lab on the main menu
+
+Choose a comparison and seed, then Run comparison. Expand Decision log for a
+step-by-step example. The lab uses SatelliteEnv with fresh in-memory Q-tables,
+leaving saved mission policies unchanged. Repeated identical requests may use
+cached results. Each trained policy receives 200 missions, then 50 paired
+missions on new seeds. The plotted values average 25 training missions each.
+Compare raw mission reward and the simulator's success flag across several
+seeds. Negative returns can reflect battery depletion. Results vary by seed.
+
+* B2 uses two independent Q-learners sharing one satellite, battery, clock and
+  mission queue. Payload requests capture, transmit or idle. Power requests
+  charge or idle. Power wins simultaneous requests at battery ≤ 2, otherwise
+  Payload wins. Both receive the environment reward minus 0.5 per conflict.
+  Payload adds 1 for capture and Power adds 0.5 for recharging at battery ≤ 3.
+  Compare with random legal actions and inspect both requests in the log.
+* B3 compares identical pretrained lab policies under a change at test mission
+  11. Both choose greedily. Only the online arm updates after each action.
+  AI Challenge also offers interactive online updates on the existing agents.
+* B4 uses the same frozen policy in both arms. Every ten missions average reward
+  and success rate determine the next cloud and outage probabilities. The
+  fixed arm stays at level 2. The objective is adjustable difficulty, so a
+  higher adaptive score is not guaranteed.
+* B5 uses semi-Markov Q-learning for a manager choosing Science or Energy.
+  The manager learns from discounted reward over up to three steps and
+  bootstraps with gamma raised to the option duration. Energy can end early at
+  battery ≥ 5. A goal-conditioned worker receives mission reward plus battery
+  change for Energy or a capture/transmit bonus for Science. Flat Q-learning
+  uses the same state features and valid actions without goals.
