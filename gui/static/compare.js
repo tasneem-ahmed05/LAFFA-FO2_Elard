@@ -613,9 +613,9 @@ function initializeSettings() {
     const runButton = $("run-comparison");
 
     [
-        ["environment-seed", "Environment Seed", 20000],
-        ["policy-seed", "Policy Seed", 12345]
-    ].forEach(([id, title, defaultValue]) => {
+        ["environment-seed", "Environment Seed"],
+        ["policy-seed", "Policy Seed"]
+    ].forEach(([id, title]) => {
         const label = document.createElement("label");
 
         label.htmlFor = id;
@@ -628,12 +628,31 @@ function initializeSettings() {
         input.min = "0";
         input.max = String(Number.MAX_SAFE_INTEGER);
         input.step = "1";
-        input.value = defaultValue;
         input.style.width = "110px";
 
         controls.insertBefore(label, runButton);
         controls.insertBefore(input, runButton);
     });
+
+    // Remember manual changes per scenario until the page reloads.
+    const seeds = new Map([
+        ["normal", [22775, 12346]],
+        ["stress", [20202, 12346]]
+    ]);
+    const environment = $("environment-seed");
+    const policy = $("policy-seed");
+    let current = scenarioSelect.value;
+
+    function applySeeds() {
+        [environment.value, policy.value] = seeds.get(current) ?? [20000, 12345];
+    }
+
+    scenarioSelect.addEventListener("change", () => {
+        seeds.set(current, [environment.value, policy.value]);
+        current = scenarioSelect.value;
+        applySeeds();
+    });
+    applySeeds();
 
     document.querySelector(".subtitle").textContent =
         "Compare four trained controllers using independent " +
