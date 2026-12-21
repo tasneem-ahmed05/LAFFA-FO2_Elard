@@ -606,34 +606,6 @@ function initializeSettings() {
         scenarioSelect.appendChild(option);
     });
 
-    const controls = document.querySelector(
-        ".comparison-controls"
-    );
-
-    const runButton = $("run-comparison");
-
-    [
-        ["environment-seed", "Environment Seed"],
-        ["policy-seed", "Policy Seed"]
-    ].forEach(([id, title]) => {
-        const label = document.createElement("label");
-
-        label.htmlFor = id;
-        label.textContent = title;
-
-        const input = document.createElement("input");
-
-        input.id = id;
-        input.type = "number";
-        input.min = "0";
-        input.max = String(Number.MAX_SAFE_INTEGER);
-        input.step = "1";
-        input.style.width = "110px";
-
-        controls.insertBefore(label, runButton);
-        controls.insertBefore(input, runButton);
-    });
-
     // Remember manual changes per scenario until the page reloads.
     const seeds = new Map([
         ["normal", [22775, 12346]],

@@ -47,6 +47,14 @@
                     <option value="stress">Stress</option>
                 </select>
 
+                <label for="environment-seed">Environment Seed</label>
+                <input id="environment-seed" type="number" min="0" max="9007199254740991"
+                       step="1" autocomplete="off" style="width:110px" value="22775">
+
+                <label for="policy-seed">Policy Seed</label>
+                <input id="policy-seed" type="number" min="0" max="9007199254740991"
+                       step="1" autocomplete="off" style="width:110px" value="12346">
+
                 <button id="run-comparison" class="gold-button">
                     Run Comparison ↗
                 </button>
@@ -246,7 +254,7 @@
 
     </main>
 
-    <script type="module" src="/static/compare.js"></script>
+    <script type="module" src="/static/compare.js?v=demo2"></script>
 
 </body>
 </html>
